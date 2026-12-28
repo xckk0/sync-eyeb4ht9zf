@@ -97,15 +97,22 @@ def cmd_nodes(cap=320):
                 final.append(n)
         final.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         # keep ~40 balanced by region (runner location skews raw ranking)
-        quota = {"JP": 14, "HK": 10, "SG": 10, "KR": 6}
+        # user test 2026-12-28: only http/socks5/ws connected, vmess/vless-tcp
+        # all timed out -> keep friendly>=4 only, up to 40
+        quota = {"JP": 16, "HK": 12, "SG": 10, "KR": 8}
         final.sort(key=lambda n: (-friendly(n), (n["_delay1"] + n["_delay2"]) / 2))
+        pool = [n for n in final if friendly(n) >= 4]
         keep, counts = [], {}
-        for n in final:
+        for n in pool:
             if counts.get(n["_region"], 0) < quota.get(n["_region"], 0):
                 keep.append(n); counts[n["_region"]] = counts.get(n["_region"], 0) + 1
-        for n in final:  # fill any shortfall with best remaining
+        for n in pool:
             if len(keep) >= 40: break
             if n not in keep: keep.append(n)
+        if len(keep) < 12:  # too few usable types: top up with next best
+            for n in final:
+                if len(keep) >= 12: break
+                if n not in keep: keep.append(n)
         keep.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         json.dump(keep, open(f"{WORK}/selected.json", "w"), ensure_ascii=False)
         for n in keep:
@@ -323,6 +330,7 @@ def cmd_assemble(out=None):
         counters[n["_region"]] = counters.get(n["_region"], 0) + 1
         p = {k: v for k, v in n.items() if not k.startswith("_")}
         p["name"] = f"{n['_region']}-{n['type']}-{counters[n['_region']]}"
+        if p["type"] == "socks5": p["udp"] = True
         proxies.append(p); free_names.append(p["name"])
         if friendly(n) >= 4: jp_names.append(p["name"])
     if not jp_names:
@@ -330,9 +338,9 @@ def cmd_assemble(out=None):
     warp_names = []
     for i, ip in enumerate(warp["chosen"], 1):
         proxies.append(warp_proxy(f"WARP-{i}", ip, acct)); warp_names.append(f"WARP-{i}")
-    if warp["chosen"] and jp_names:   # borrowed path first, direct as fallback
+    if warp["chosen"] and jp_names:   # direct first (719ms on user net), borrowed last
         proxies.append(warp_proxy("WARP-JP", warp["chosen"][0], acct, dialer="借道优选"))
-        warp_names = ["WARP-JP"] + warp_names
+        warp_names = warp_names + ["WARP-JP"]
     cfg = {
         "mixed-port": 7890, "allow-lan": False, "mode": "rule", "log-level": "info",
         "ipv6": True,
