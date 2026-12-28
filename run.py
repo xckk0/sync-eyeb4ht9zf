@@ -41,14 +41,20 @@ def delay(name, timeout_ms=6000):
         return None
 
 def friendly(n):
-    """Score for survivability from CN networks: TLS on 443-like ports,
-    ws/grpc transport; plain ss on odd ports scores 0 (easily blocked)."""
+    """Empirical score from the user's CN network test (2026-12-28):
+    http proxy and vless-ws connected; reality, hysteria2, vmess-tls on
+    odd ports and plain ss all timed out."""
+    t = n.get("type")
+    if t == "http": return 6
+    if t == "socks5": return 4
     score = 0
-    if n.get("port") in (443, 8443, 2053, 2083, 2087, 2096): score += 2
-    if n.get("tls"): score += 2
-    if n.get("network") in ("ws", "grpc"): score += 2
-    if n.get("type") in ("trojan", "anytls") and n.get("tls"): score += 1
-    if n.get("type") == "ss": score -= 2
+    if n.get("network") == "ws": score += 4
+    if n.get("network") == "grpc": score += 2
+    if n.get("port") in (443, 8443, 2053, 2083, 2087, 2096): score += 1
+    if n.get("tls") and t in ("trojan", "vless", "vmess"): score += 1
+    if n.get("reality-opts"): score -= 5
+    if t in ("hysteria2", "tuic"): score -= 3
+    if t == "ss": score -= 2
     return score
 
 # ---------------- nodes ----------------
@@ -201,6 +207,7 @@ def cmd_refresh():
         "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml",
         "https://raw.githubusercontent.com/free-nodes/clashfree/main/sub.yml",
         "https://raw.githubusercontent.com/clashv2ray-hub/clashfree/main/clash.yaml",
+        "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
     ]
     region_pats = [("JP", r"日本|东京|大阪|🇯🇵|\bJP\b|Japan|Tokyo|Osaka"),
                    ("KR", r"韩国|首尔|🇰🇷|\bKR\b|Korea|Seoul"),
@@ -227,6 +234,76 @@ def cmd_refresh():
             if key in seen: continue
             seen.add(key); px = dict(px); px["_region"] = reg; nodes.append(px); kept += 1
         print(url, "proxies", len(proxies), "asia_new", kept)
+
+    # link-format sources (vmess/trojan/ss/vless share links)
+    import base64 as _b64, urllib.parse as _up
+    def parse_link(line):
+        try:
+            if line.startswith("vmess://"):
+                d = json.loads(_b64.b64decode(line[8:] + "==").decode("utf-8", "ignore"))
+                px = {"name": d.get("ps", ""), "type": "vmess", "server": d.get("add"),
+                      "port": int(d.get("port", 0)), "uuid": d.get("id"),
+                      "alterId": int(d.get("aid", 0)), "cipher": d.get("scy", "auto"),
+                      "tls": d.get("tls") == "tls", "network": d.get("net", "tcp"),
+                      "servername": d.get("sni") or d.get("host", "")}
+                if d.get("net") == "ws":
+                    px["ws-opts"] = {"path": d.get("path", "/"),
+                                     "headers": {"Host": d.get("host", "")}}
+                return px
+            u = _up.urlparse(line); q = dict(_up.parse_qsl(u.query))
+            name = _up.unquote(u.fragment)
+            if line.startswith("trojan://"):
+                return {"name": name, "type": "trojan", "server": u.hostname,
+                        "port": u.port, "password": _up.unquote(u.username or ""),
+                        "sni": q.get("sni", ""), "skip-cert-verify": True}
+            if line.startswith("vless://"):
+                px = {"name": name, "type": "vless", "server": u.hostname,
+                      "port": u.port, "uuid": u.username,
+                      "tls": q.get("security") in ("tls", "reality"),
+                      "network": q.get("type", "tcp"), "servername": q.get("sni", "")}
+                if q.get("type") == "ws":
+                    px["ws-opts"] = {"path": q.get("path", "/"),
+                                     "headers": {"Host": q.get("host", "")}}
+                if q.get("security") == "reality":
+                    px["reality-opts"] = {"public-key": q.get("pbk", ""),
+                                          "short-id": q.get("sid", "")}
+                    px["client-fingerprint"] = q.get("fp", "chrome")
+                return px
+            if line.startswith("ss://"):
+                body = line[5:].split("#")[0]
+                if "@" in body:
+                    cred, hostport = body.rsplit("@", 1)
+                    try: cred = _b64.b64decode(cred + "==").decode()
+                    except Exception: cred = _up.unquote(cred)
+                    method, _, password = cred.partition(":")
+                    host, _, port = hostport.rpartition(":")
+                    return {"name": name, "type": "ss", "server": host,
+                            "port": int(port), "cipher": method, "password": password}
+            if line.startswith("hysteria2://") or line.startswith("hy2://"):
+                return {"name": name, "type": "hysteria2", "server": u.hostname,
+                        "port": u.port, "password": _up.unquote(u.username or ""),
+                        "sni": q.get("sni", ""), "skip-cert-verify": True}
+        except Exception:
+            return None
+        return None
+    for url in ["https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
+                "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"]:
+        try:
+            r = requests.get(url, timeout=30); r.raise_for_status(); txt = r.text
+            if "://" not in txt[:300]:
+                txt = _b64.b64decode(txt).decode("utf-8", "ignore")
+        except Exception as e:
+            print("source fail", url, e); continue
+        kept = 0
+        for line in txt.splitlines():
+            px = parse_link(line.strip())
+            if not px or not px.get("server") or not px.get("port"): continue
+            reg = region(str(px.get("name", "")), url)
+            if not reg: continue
+            key = json.dumps({k: v for k, v in px.items() if k != "name"}, sort_keys=True, default=str)
+            if key in seen: continue
+            seen.add(key); px["_region"] = reg; nodes.append(px); kept += 1
+        print(url, "links asia_new", kept)
     if len(nodes) < 50:
         raise SystemExit(f"refresh got only {len(nodes)} candidates, keeping old files")
     chunks = [nodes[i::3] for i in range(3)]
@@ -247,14 +324,14 @@ def cmd_assemble(out=None):
         p = {k: v for k, v in n.items() if not k.startswith("_")}
         p["name"] = f"{n['_region']}-{n['type']}-{counters[n['_region']]}"
         proxies.append(p); free_names.append(p["name"])
-        if n["_region"] == "JP" and friendly(n) >= 4: jp_names.append(p["name"])
+        if friendly(n) >= 4: jp_names.append(p["name"])
     if not jp_names:
-        jp_names = [p["name"] for p in proxies if p["name"].startswith("JP-")]
+        jp_names = [p["name"] for p in proxies if not p["name"].startswith("WARP")][:10]
     warp_names = []
     for i, ip in enumerate(warp["chosen"], 1):
         proxies.append(warp_proxy(f"WARP-{i}", ip, acct)); warp_names.append(f"WARP-{i}")
     if warp["chosen"] and jp_names:   # borrowed path first, direct as fallback
-        proxies.append(warp_proxy("WARP-JP", warp["chosen"][0], acct, dialer="日本借道"))
+        proxies.append(warp_proxy("WARP-JP", warp["chosen"][0], acct, dialer="借道优选"))
         warp_names = ["WARP-JP"] + warp_names
     cfg = {
         "mixed-port": 7890, "allow-lan": False, "mode": "rule", "log-level": "info",
@@ -270,7 +347,7 @@ def cmd_assemble(out=None):
              "proxies": ["自动优选", "WARP优选"] + free_names + warp_names + ["DIRECT"]},
             {"name": "自动优选", "type": "url-test", "proxies": free_names,
              "url": "http://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "lazy": True},
-            {"name": "日本借道", "type": "url-test", "proxies": jp_names,
+            {"name": "借道优选", "type": "url-test", "proxies": jp_names,
              "url": "http://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "lazy": True},
             {"name": "WARP优选", "type": "fallback", "proxies": warp_names,
              "url": "http://www.gstatic.com/generate_204", "interval": 600, "lazy": True},
