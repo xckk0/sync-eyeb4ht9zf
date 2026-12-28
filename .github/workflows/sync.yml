@@ -1,5 +1,7 @@
 name: sync
 on:
+  schedule:
+    - cron: "23 18 * * *"
   push:
     paths:
       - ".github/workflows/sync.yml"
@@ -30,6 +32,8 @@ jobs:
           mkdir -p tools
           curl -sL -o tools/mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz
           gunzip -f tools/mihomo.gz && chmod +x tools/mihomo && tools/mihomo -v
+      - name: Step 0
+        run: python3 run.py refresh
       - name: Step 1
         run: python3 run.py nodes
       - name: Step 2
@@ -43,6 +47,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cfg-qkq0jl71z9.yaml data/summary.json
+          git add cfg-qkq0jl71z9.yaml data/summary.json data/nodes-0.json data/nodes-1.json data/nodes-2.json
           git diff --cached --quiet || git commit -m "sync $(date -u +%F)"
           git push
