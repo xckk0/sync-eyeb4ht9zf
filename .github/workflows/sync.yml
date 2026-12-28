@@ -1,0 +1,48 @@
+name: sync
+on:
+  push:
+    paths:
+      - ".github/workflows/sync.yml"
+      - "run.py"
+      - "data/**"
+      - "config/account.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FREE_NODES_BASE: ${{ github.workspace }}
+      FREE_NODES_WORK: ${{ github.workspace }}/data
+      FREE_NODES_PRIV: ${{ github.workspace }}/config
+      MIHOMO_BIN: ${{ github.workspace }}/tools/mihomo
+      SUB_OUT: ${{ github.workspace }}/cfg-qkq0jl71z9.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install -q pyyaml requests
+          mkdir -p tools
+          curl -sL -o tools/mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz
+          gunzip -f tools/mihomo.gz && chmod +x tools/mihomo && tools/mihomo -v
+      - name: Step 1
+        run: python3 run.py nodes
+      - name: Step 2
+        run: python3 run.py warp
+      - name: Step 3
+        run: |
+          python3 run.py assemble
+          tools/mihomo -t -f cfg-qkq0jl71z9.yaml -d data
+          head -50 data/summary.json
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cfg-qkq0jl71z9.yaml data/summary.json
+          git diff --cached --quiet || git commit -m "sync $(date -u +%F)"
+          git push
