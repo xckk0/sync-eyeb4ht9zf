@@ -19,7 +19,7 @@ CTRL = "http://127.0.0.1:9099"
 
 def start_mihomo(proxies, groups, fname):
     cfg = {"mixed-port": 7899, "external-controller": "127.0.0.1:9099",
-           "mode": "global", "log-level": "warning", "ipv6": True,
+           "mode": "rule", "log-level": "warning", "ipv6": True,
            "proxies": proxies, "proxy-groups": groups, "rules": ["MATCH," + groups[0]["name"]]}
     path = f"{WORK}/{fname}"
     yaml.safe_dump(cfg, open(path, "w"), allow_unicode=True, sort_keys=False)
@@ -177,6 +177,51 @@ def cmd_warp():
     finally:
         proc.terminate()
 
+
+# ---------------- refresh candidates ----------------
+def cmd_refresh():
+    import re
+    sources = [
+        "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-JP.yaml",
+        "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-KR.yaml",
+        "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-HK.yaml",
+        "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-SG.yaml",
+        "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml",
+        "https://raw.githubusercontent.com/free-nodes/clashfree/main/sub.yml",
+        "https://raw.githubusercontent.com/clashv2ray-hub/clashfree/main/clash.yaml",
+    ]
+    region_pats = [("JP", r"日本|东京|大阪|🇯🇵|\bJP\b|Japan|Tokyo|Osaka"),
+                   ("KR", r"韩国|首尔|🇰🇷|\bKR\b|Korea|Seoul"),
+                   ("HK", r"香港|🇭🇰|\bHK\b|Hong\s?Kong"),
+                   ("SG", r"新加坡|狮城|🇸🇬|\bSG\b|Singapore")]
+    def region(name, url):
+        for code, pat in region_pats:
+            if re.search(pat, name, re.I): return code
+        return next((c for c in ("JP","KR","HK","SG") if f"clash-{c}.yaml" in url), None)
+    nodes, seen = [], set()
+    for url in sources:
+        try:
+            r = requests.get(url, timeout=30); r.raise_for_status()
+            doc = yaml.safe_load(r.content.decode("utf-8", "ignore"))
+            proxies = (doc or {}).get("proxies") or []
+        except Exception as e:
+            print("source fail", url, e); continue
+        kept = 0
+        for px in proxies:
+            if not isinstance(px, dict) or not px.get("server") or not px.get("type"): continue
+            reg = region(str(px.get("name", "")), url)
+            if not reg: continue
+            key = json.dumps({k: v for k, v in px.items() if k != "name"}, sort_keys=True, default=str)
+            if key in seen: continue
+            seen.add(key); px = dict(px); px["_region"] = reg; nodes.append(px); kept += 1
+        print(url, "proxies", len(proxies), "asia_new", kept)
+    if len(nodes) < 50:
+        raise SystemExit(f"refresh got only {len(nodes)} candidates, keeping old files")
+    chunks = [nodes[i::3] for i in range(3)]
+    for i, c in enumerate(chunks):
+        json.dump(c, open(f"{WORK}/nodes-{i}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("refreshed candidates:", len(nodes))
+
 # ---------------- assemble ----------------
 def cmd_assemble(out=None):
     out = out or os.environ.get("SUB_OUT", f"{WORK}/subscription.yaml")
@@ -230,4 +275,4 @@ def cmd_assemble(out=None):
     print(f"wrote {out}: {len(free_names)} free + {warp_names}, JP dialer pool {len(jp_names)}")
 
 if __name__ == "__main__":
-    {"nodes": cmd_nodes, "warp": cmd_warp, "assemble": cmd_assemble}[sys.argv[1]]()
+    {"nodes": cmd_nodes, "warp": cmd_warp, "assemble": cmd_assemble, "refresh": cmd_refresh}[sys.argv[1]]()
