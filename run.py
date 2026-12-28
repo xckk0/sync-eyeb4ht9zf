@@ -118,8 +118,10 @@ def _geo_reader():
         r.raise_for_status(); open(path, "wb").write(r.content)
     return maxminddb.open_database(path)
 
+OPEN_STATS = {}
 def scan_open_proxies(exclude_keys, want=30):
     all_cands = fetch_open_proxies(cap=30000)
+    OPEN_STATS["fetched"] = len(all_cands)
     reader = _geo_reader()
     def cc(ip):
         try:
@@ -142,6 +144,7 @@ def scan_open_proxies(exclude_keys, want=30):
             if not buckets[k]: del buckets[k]
             if len(mixed) >= 1400: break
     cands = mixed
+    OPEN_STATS["asia_candidates"] = len(cands)
     print(f"open proxy asia candidates {len(cands)} (from {len(all_cands)})")
     if not cands: return []
     proxies = []
@@ -155,21 +158,23 @@ def scan_open_proxies(exclude_keys, want=30):
         def one(i):
             return i, delay(f"op-{i}", 4500)
         alive = {}
-        with cf.ThreadPoolExecutor(96) as ex:
+        with cf.ThreadPoolExecutor(64) as ex:
             for i, d in ex.map(one, range(len(cands))):
                 if d: alive[i] = d
+        OPEN_STATS["alive"] = len(alive)
         print(f"open proxies alive {len(alive)}/{len(cands)}")
-        best = sorted(((d, i) for i, d in alive.items()))[:80]
+        best = sorted(((d, i) for i, d in alive.items()))[:120]
         def two(item):
             d, i = item
-            return i, d, delay(f"op-{i}", 4500)
+            return i, d, delay(f"op-{i}", 6000)
         kept = []
         with cf.ThreadPoolExecutor(48) as ex:
             for i, d1, d2 in ex.map(two, best):
-                if d2:
-                    c = dict(cands[i]); c["_delay1"], c["_delay2"] = d1, d2
+                if d2 or d1 < 1500:
+                    c = dict(cands[i]); c["_delay1"], c["_delay2"] = d1, d2 or d1
                     kept.append(c)
         kept.sort(key=lambda c: (c["_delay1"] + c["_delay2"]) / 2)
+        OPEN_STATS["kept"] = len(kept)
         print(f"open proxies kept {len(kept)}")
         return kept[:want]
     finally:
@@ -237,7 +242,9 @@ def cmd_nodes(cap=320):
             print(f"merging {len(extra)} open proxies")
             keep = keep + extra
         except Exception as e:
+            OPEN_STATS["error"] = f"{type(e).__name__}: {e}"
             print("open proxy scan failed, keeping node selection only:", e)
+        json.dump(OPEN_STATS, open(f"{WORK}/open-stats.json", "w"))
         keep.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         json.dump(keep, open(f"{WORK}/selected.json", "w"), ensure_ascii=False)
         for n in keep:
@@ -495,7 +502,9 @@ def cmd_assemble(out=None):
                          "port": n.get("port"), "delay1": n.get("_delay1"),
                          "delay2": n.get("_delay2")} for n in nodes],
               "warp_chosen": warp["chosen"], "warp_scores": warp.get("scores"),
-              "warp_trace": warp.get("trace"), "warp_ping_alive": len(warp.get("pings", {}))}
+              "warp_trace": warp.get("trace"), "warp_ping_alive": len(warp.get("pings", {})),
+              "open_proxy_stats": (json.load(open(f"{WORK}/open-stats.json"))
+                                   if os.path.exists(f"{WORK}/open-stats.json") else None)}
     json.dump(report, open(f"{WORK}/summary.json", "w"), ensure_ascii=False, indent=1)
     print(f"wrote {out}: {len(free_names)} free + {warp_names}, JP dialer pool {len(jp_names)}")
 
