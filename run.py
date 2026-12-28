@@ -79,9 +79,14 @@ def cmd_nodes(cap=240):
                 n = dict(meta[name]); n["_delay1"] = alive[name]; n["_delay2"] = second[name]
                 final.append(n)
         final.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
-        # keep ~40, but guarantee >=8 JP for the dialer group
-        keep, jp = final[:40], [n for n in final if n["_region"] == "JP"]
-        for n in jp[:8]:
+        # keep ~40 balanced by region (runner location skews raw ranking)
+        quota = {"JP": 14, "HK": 10, "SG": 10, "KR": 6}
+        keep, counts = [], {}
+        for n in final:
+            if counts.get(n["_region"], 0) < quota.get(n["_region"], 0):
+                keep.append(n); counts[n["_region"]] = counts.get(n["_region"], 0) + 1
+        for n in final:  # fill any shortfall with best remaining
+            if len(keep) >= 40: break
             if n not in keep: keep.append(n)
         keep.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         json.dump(keep, open(f"{WORK}/selected.json", "w"), ensure_ascii=False)
@@ -117,7 +122,7 @@ def warp_proxy(name, server, acct, dialer=None):
 def cmd_warp():
     ips = [f"162.159.{b}.{i}" for b in (192, 193, 195) for i in range(1, 255)]
     def ping(ip):
-        r = subprocess.run(["ping", "-c", "2", "-W", "1", "-i", "0.2", ip],
+        r = subprocess.run(["sudo", "-n", "ping", "-c", "2", "-W", "1", "-i", "0.2", ip],
                            capture_output=True, text=True)
         if r.returncode != 0: return None
         for line in r.stdout.splitlines():
@@ -156,11 +161,13 @@ def cmd_warp():
         # colo via best entry through mihomo mixed port
         colo = None
         if chosen:
-            requests.put(f"{CTRL}/proxies/G", json={"name": f"warp-cand-{shortlist.index(chosen[0])}"})
+            sel = requests.put(f"{CTRL}/proxies/G", json={"name": f"warp-cand-{shortlist.index(chosen[0])}"})
+            print("select warp for trace:", sel.status_code)
             try:
-                t = requests.get("https://cp.cloudflare.com/cdn-cgi/trace",
-                                 proxies={"http": "http://127.0.0.1:7899",
-                                          "https": "http://127.0.0.1:7899"}, timeout=20).text
+                sess = requests.Session(); sess.trust_env = False
+                t = sess.get("https://cp.cloudflare.com/cdn-cgi/trace",
+                             proxies={"http": "http://127.0.0.1:7899",
+                                      "https": "http://127.0.0.1:7899"}, timeout=20).text
                 colo = dict(l.split("=", 1) for l in t.strip().splitlines() if "=" in l)
             except Exception as e: print("trace fail", e)
         json.dump({"pings": pings, "first": first, "scores": scores,
