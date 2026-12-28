@@ -1,227 +1,220 @@
 {
- "free_nodes": 14,
- "jp_dialer_pool": 14,
+ "free_nodes": 13,
+ "jp_dialer_pool": 13,
  "regions": {
   "JP": 4,
-  "HK": 4,
-  "SG": 5,
-  "KR": 1
+  "HK": 2,
+  "KR": 2,
+  "SG": 5
  },
  "nodes": [
   {
    "name": "JP-vless",
    "server": "140.245.91.236",
    "port": 52923,
-   "delay1": 600,
-   "delay2": 586
+   "delay1": 447,
+   "delay2": 449
   },
   {
    "name": "HK-vless",
    "server": "202.85.53.7",
    "port": 48826,
-   "delay1": 669,
-   "delay2": 660
+   "delay1": 534,
+   "delay2": 519
   },
   {
-   "name": "SG-vless",
-   "server": "158.178.233.216",
-   "port": 443,
-   "delay1": 862,
-   "delay2": 866
-  },
-  {
-   "name": "SG-vless",
-   "server": "213.35.126.38",
-   "port": 443,
-   "delay1": 863,
-   "delay2": 868
-  },
-  {
-   "name": "SG-vless",
-   "server": "217.142.185.237",
-   "port": 2053,
-   "delay1": 864,
-   "delay2": 869
+   "name": "KR-vless",
+   "server": "152.69.226.63",
+   "port": 25555,
+   "delay1": 601,
+   "delay2": 597
   },
   {
    "name": "JP-http",
    "server": "18.182.134.122",
    "port": 443,
-   "delay1": 930,
-   "delay2": 929
-  },
-  {
-   "name": "JP-http",
-   "server": "fan.571589.xyz",
-   "port": 443,
-   "delay1": 1033,
-   "delay2": 956
-  },
-  {
-   "name": "HK-vmess",
-   "server": "gdp-permalink-miscellaneous-canal.trycloudflare.com",
-   "port": 443,
-   "delay1": 1031,
-   "delay2": 1007
-  },
-  {
-   "name": "HK-socks5",
-   "server": "2.26.204.46",
-   "port": 31003,
-   "delay1": 1102,
-   "delay2": 1102
-  },
-  {
-   "name": "SG-http",
-   "server": "154.26.138.248",
-   "port": 443,
-   "delay1": 1267,
-   "delay2": 1223
-  },
-  {
-   "name": "SG-socks5",
-   "server": "66.80.2.252",
-   "port": 62000,
-   "delay1": 1295,
-   "delay2": 1270
-  },
-  {
-   "name": "HK-vmess",
-   "server": "156.245.232.239",
-   "port": 35043,
-   "delay1": 1070,
-   "delay2": 1745
-  },
-  {
-   "name": "KR-socks5",
-   "server": "183.106.215.208",
-   "port": 1080,
-   "delay1": 852,
-   "delay2": 2067
+   "delay1": 696,
+   "delay2": 689
   },
   {
    "name": "JP-socks5",
    "server": "103.248.150.66",
    "port": 42000,
-   "delay1": 2532,
-   "delay2": 1130
+   "delay1": 708,
+   "delay2": 701
+  },
+  {
+   "name": "JP-http",
+   "server": "fan.571589.xyz",
+   "port": 443,
+   "delay1": 815,
+   "delay2": 670
+  },
+  {
+   "name": "SG-vless",
+   "server": "217.142.185.237",
+   "port": 2053,
+   "delay1": 761,
+   "delay2": 756
+  },
+  {
+   "name": "SG-vless",
+   "server": "158.178.233.216",
+   "port": 443,
+   "delay1": 763,
+   "delay2": 764
+  },
+  {
+   "name": "SG-vless",
+   "server": "213.35.126.38",
+   "port": 443,
+   "delay1": 760,
+   "delay2": 770
+  },
+  {
+   "name": "HK-socks5",
+   "server": "2.26.204.46",
+   "port": 31003,
+   "delay1": 985,
+   "delay2": 988
+  },
+  {
+   "name": "SG-socks5",
+   "server": "66.80.2.252",
+   "port": 62000,
+   "delay1": 1068,
+   "delay2": 1144
+  },
+  {
+   "name": "KR-socks5",
+   "server": "183.106.215.208",
+   "port": 1080,
+   "delay1": 969,
+   "delay2": 1251
+  },
+  {
+   "name": "SG-http",
+   "server": "154.26.138.248",
+   "port": 443,
+   "delay1": 1115,
+   "delay2": 1124
   }
  ],
  "warp_chosen": [
-  "162.159.195.69",
-  "162.159.195.149",
-  "162.159.192.193"
+  "162.159.195.101",
+  "162.159.192.65",
+  "162.159.195.69"
  ],
  "warp_scores": {
-  "162.159.195.21": {
+  "162.159.192.33": {
    "runs": [
-    18,
-    23,
-    18,
-    16
+    30,
+    36,
+    37,
+    34
    ],
    "ok": 4,
-   "median": 18.0
-  },
-  "162.159.195.149": {
-   "runs": [
-    17,
-    17,
-    14,
-    17
-   ],
-   "ok": 4,
-   "median": 17.0
-  },
-  "162.159.192.113": {
-   "runs": [
-    20,
-    17,
-    19,
-    17
-   ],
-   "ok": 4,
-   "median": 18.0
+   "median": 35.0
   },
   "162.159.195.69": {
    "runs": [
-    16,
-    16,
-    19,
-    15
+    33,
+    32,
+    32,
+    33
    ],
    "ok": 4,
-   "median": 16.0
+   "median": 32.5
+  },
+  "162.159.195.101": {
+   "runs": [
+    33,
+    31,
+    38,
+    31
+   ],
+   "ok": 4,
+   "median": 32.0
   },
   "162.159.192.65": {
    "runs": [
-    18,
-    18,
-    16,
-    18
+    32,
+    32,
+    32,
+    33
    ],
    "ok": 4,
-   "median": 18.0
-  },
-  "162.159.192.145": {
-   "runs": [
-    20,
-    20,
-    23,
-    23
-   ],
-   "ok": 4,
-   "median": 21.5
-  },
-  "162.159.192.161": {
-   "runs": [
-    21,
-    19,
-    18,
-    17
-   ],
-   "ok": 4,
-   "median": 18.5
-  },
-  "162.159.195.245": {
-   "runs": [
-    21,
-    17,
-    24,
-    20
-   ],
-   "ok": 4,
-   "median": 20.5
+   "median": 32.0
   },
   "162.159.192.97": {
    "runs": [
-    21,
-    18,
-    20,
-    19
+    31,
+    35,
+    32,
+    33
    ],
    "ok": 4,
-   "median": 19.5
+   "median": 32.5
   },
-  "162.159.192.193": {
+  "162.159.192.49": {
    "runs": [
-    19,
-    16,
-    16,
-    21
+    37,
+    33,
+    35,
+    33
    ],
    "ok": 4,
-   "median": 17.5
+   "median": 34.0
+  },
+  "162.159.195.5": {
+   "runs": [
+    34,
+    36,
+    36,
+    36
+   ],
+   "ok": 4,
+   "median": 36.0
+  },
+  "162.159.195.181": {
+   "runs": [
+    36,
+    38,
+    34,
+    33
+   ],
+   "ok": 4,
+   "median": 35.0
+  },
+  "162.159.195.37": {
+   "runs": [
+    33,
+    34,
+    33,
+    37
+   ],
+   "ok": 4,
+   "median": 33.5
+  },
+  "162.159.192.177": {
+   "runs": [
+    39,
+    36,
+    34,
+    37
+   ],
+   "ok": 4,
+   "median": 36.5
   }
  },
  "warp_trace": {
-  "fl": "1273f36",
+  "fl": "1164f20",
   "h": "cp.cloudflare.com",
-  "ip": "104.28.227.105",
-  "ts": "1798464305.000",
+  "ip": "2a09:bac1:76c0:8e0::48c:48",
+  "ts": "1798465924.000",
   "visit_scheme": "https",
   "uag": "python-requests/2.34.2",
-  "colo": "ORD",
+  "colo": "LAX",
   "sliver": "none",
   "http": "http/1.1",
   "loc": "US",
