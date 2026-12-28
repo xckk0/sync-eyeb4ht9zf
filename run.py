@@ -42,7 +42,8 @@ def delay(name, timeout_ms=6000):
 
 # ---------------- nodes ----------------
 def cmd_nodes(cap=240):
-    nodes = json.load(open(f"{WORK}/nodes.json"))
+    import glob as _g
+    nodes = [n for f in sorted(_g.glob(f"{WORK}/nodes*.json")) for n in json.load(open(f))]
     # dedupe same server:port:type, TCP types first, round-robin by region
     seen, uniq = set(), []
     for n in sorted(nodes, key=lambda x: x["type"] == "hysteria2"):
