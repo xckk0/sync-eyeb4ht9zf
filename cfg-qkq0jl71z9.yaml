@@ -11,129 +11,32 @@ dns:
   nameserver:
   - 223.5.5.5
   - 119.29.29.29
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  - 223.5.5.5
   fallback:
   - 1.1.1.1
   - 8.8.8.8
 proxies:
-- cipher: aes-256-gcm
-  name: JP-ss-1
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 66.163.114.244
-  type: ss
+- alterId: 0
+  cipher: auto
+  name: HK-vmess-1
+  port: 11371
+  server: 157.254.25.15
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
   udp: true
-- cipher: aes-256-gcm
-  name: JP-ss-2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.103.207
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: JP-ss-3
-  password: '123456'
-  port: 5555
-  server: 8.216.9.190
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: JP-ss-4
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 163.8.44.9
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: JP-ss-5
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 82.47.148.9
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: JP-ss-6
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 82.47.148.18
-  type: ss
-  udp: true
-- name: JP-hysteria2-7
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: JP-hysteria2-1
   password: oracle_hy2_pass_2026
   port: 8443
   server: 129.225.181.46
   skip-cert-verify: true
   sni: 'off'
   type: hysteria2
-- cipher: aes-256-gcm
-  name: KR-ss-1
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.247.239.153
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: KR-ss-2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 141.164.54.56
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: KR-ss-3
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 141.164.37.134
-  type: ss
-  udp: true
-- name: KR-hysteria2-4
-  password: 1671a252e2a97dc2bda4e515475931da
-  port: 50160
-  server: 132.226.226.189
-  skip-cert-verify: true
-  sni: www.bing.com
-  type: hysteria2
-- cipher: aes-256-gcm
-  name: HK-ss-1
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 87.83.171.18
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: HK-ss-2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.9
-  type: ss
-- name: HK-hysteria2-3
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  port: 443
-  server: 202.146.222.54
-  skip-cert-verify: true
-  sni: vpn-hk-004.fastervpn.world
-  type: hysteria2
-- name: HK-hysteria2-4
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  port: 443
-  server: 202.146.222.89
-  skip-cert-verify: true
-  sni: https%3a%2f%2ft.me%2fclashv8%5cu0001f1e8%5cu0001f1f3
-  type: hysteria2
-- cipher: aes-256-gcm
-  name: HK-ss-5
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.18
-  type: ss
-  udp: true
-- name: HK-hysteria2-6
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  port: 443
-  server: 202.146.222.29
-  skip-cert-verify: true
-  sni: https%253a%252f%252ft.me%252fwangcai2%255cx9f%255cx87%255cx9f%255cx87
-  type: hysteria2
-- name: JP-vless-8
+- name: JP-vless-2
   network: ws
   port: 52923
   server: 140.245.91.236
@@ -142,7 +45,7 @@ proxies:
   uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
-  name: JP-vless-9
+  name: JP-vless-3
   network: tcp
   port: 443
   reality-opts:
@@ -154,16 +57,114 @@ proxies:
   type: vless
   udp: true
   uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6
-- name: HK-hysteria2-7
+- name: JP-vless-4
+  network: tcp
+  port: 443
+  server: 85.234.83.253
+  servername: 85.234.83.253
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  udp: true
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+- alterId: 0
+  cipher: auto
+  name: JP-vmess-5
+  network: tcp
+  port: 1270
+  server: 163.8.44.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: HK-hysteria2-2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   port: 443
   server: 192.253.229.199
   skip-cert-verify: true
   sni: maps.google.com
   type: hysteria2
+- name: HK-hysteria2-3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  port: 443
+  server: 202.146.222.89
+  skip-cert-verify: true
+  sni: https%3a%2f%2ft.me%2fclashv8%5cu0001f1e8%5cu0001f1f3
+  type: hysteria2
+- alterId: 0
+  cipher: auto
+  name: JP-vmess-6
+  network: tcp
+  port: 1270
+  server: 163.8.44.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: JP-vmess-7
+  network: tcp
+  port: 11371
+  server: 82.47.148.24
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: JP-vmess-8
+  network: tcp
+  port: 11371
+  server: 82.47.148.15
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: JP-vmess-9
+  network: tcp
+  port: 1270
+  server: 82.47.148.26
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: HK-hysteria2-4
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  port: 443
+  server: 202.146.222.29
+  skip-cert-verify: true
+  sni: https%253a%252f%252ft.me%252fwangcai2%255cx9f%255cx87%255cx9f%255cx87
+  type: hysteria2
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: JP-vless-10
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: FE18081Cm-WUzpu6JyGpmlJqHEZpDmeWCAcisuRKtX4
+    short-id: e295fe30ac8e9c41
+  server: node2.565651.xyz
+  servername: www.cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: bf6f8771-654f-4072-a1c9-dadb3b36da56
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: JP-vless-11
   network: tcp
   port: 443
   reality-opts:
@@ -175,127 +176,54 @@ proxies:
   type: vless
   udp: true
   uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
-- cipher: aes-256-gcm
-  name: SG-ss-1
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 217.119.143.20
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: SG-ss-2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 164.37.216.18
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: SG-ss-3
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 217.119.143.11
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: SG-ss-4
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 95.134.118.18
-  type: ss
-  udp: true
-- name: JP-vless-11
-  network: tcp
+- name: HK-hysteria2-5
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   port: 443
-  server: 85.234.83.253
-  servername: 85.234.83.253
+  server: 202.146.222.54
+  skip-cert-verify: true
+  sni: vpn-hk-004.fastervpn.world
+  type: hysteria2
+- client-fingerprint: chrome
+  name: HK-vless-6
+  network: ws
+  port: 48826
+  server: 202.85.53.7
+  servername: 202.85.53.7
+  tls: false
+  type: vless
+  udp: true
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  ws-opts:
+    headers:
+      Host: 202.85.53.7
+    path: /?ed=2560
+- alterId: 0
+  cipher: auto
+  name: KR-vmess-1
+  network: tcp
+  port: 1270
+  server: 158.247.233.85
+  servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
-  type: vless
+  type: vmess
   udp: true
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-- client-fingerprint: random
-  flow: xtls-rprx-vision
-  name: JP-vless-12
-  network: tcp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 82.47.148.34
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-- cipher: aes-256-gcm
-  name: SG-ss-5
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 87.229.48.9
-  type: ss
-  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: JP-vmess-13
+  name: KR-vmess-2
   network: tcp
-  port: 11371
-  server: 82.47.148.33
+  port: 1270
+  server: 158.247.239.153
   servername: xmfhlpy.com
-  skip-cert-verify: false
+  skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: JP-vmess-14
-  network: tcp
-  port: 11371
-  server: 82.47.148.6
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- cipher: aes-256-gcm
-  name: SG-ss-6
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.83.114.108
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: SG-ss-7
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.83.114.90
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: SG-ss-8
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 91.124.168.18
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: SG-ss-9
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 15.235.212.184
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: SG-ss-10
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.173.142.9
-  type: ss
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: KR-vmess-5
+  name: KR-vmess-3
   network: tcp
   port: 1270
   server: 158.247.218.240
@@ -307,31 +235,61 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: KR-vmess-6
+  name: KR-vmess-4
   network: tcp
-  port: 11371
-  server: 141.164.54.56
+  port: 1270
+  server: 64.176.226.66
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: HK-vmess-8
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: KR-vless-5
   network: tcp
-  port: 11371
-  server: 151.247.44.15
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 64.176.226.66
+  servername: cloudflare.com
   tls: true
-  type: vmess
+  type: vless
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: KR-vless-6
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
+    short-id: 48a23b8e56c6a285
+  server: 203.227.191.97
+  servername: www.apple.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: JP-vless-12
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
+    short-id: 684c7531e599dec0
+  server: 158.101.151.157
+  servername: www.microsoft.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
 - alterId: 0
   cipher: auto
-  name: HK-vmess-9
+  name: HK-vmess-7
   network: tcp
   port: 11371
   server: 151.247.44.6
@@ -341,21 +299,186 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: HK-vmess-10
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: HK-vless-8
   network: tcp
-  port: 1270
-  server: 151.247.44.8
-  servername: xmfhlpy.com
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 151.247.44.7
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: JP-vless-13
+  network: ws
+  port: 443
+  server: x.jimobenpao.com
+  servername: x.jimobenpao.com
   skip-cert-verify: false
   tls: true
-  type: vmess
+  type: vless
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: SG-vless-1
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
+    short-id: 147ee475565ba91c
+  server: 163.128.98.104
+  servername: www.apple.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: SG-vless-2
+  network: raw
+  port: 443
+  reality-opts:
+    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
+    short-id: e148f71a25c7f167
+  server: 66.90.116.78
+  servername: www.apple.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: SG-vless-3
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI
+    short-id: 3694f3a8e358a29d
+  server: 66.90.116.135
+  servername: www.apple.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6b9aec02-7ea9-4760-bbfa-738341571e01
+- name: SG-vless-4
+  network: ws
+  port: 2053
+  server: 217.142.185.237
+  tls: false
+  type: vless
+  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
+  ws-opts:
+    headers:
+      Host: 217.142.185.237
+    path: /
+- name: SG-vless-5
+  network: ws
+  port: 443
+  server: 158.178.233.216
+  type: vless
+  udp: true
+  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
+- name: JP-http-14
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: SG-vless-6
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
+    short-id: 52cec7b7cc6880ad
+  server: 163.128.99.186
+  servername: www.apple.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: SG-vless-7
+  network: ws
+  port: 443
+  server: 104.17.139.125
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
+- name: SG-vless-8
+  network: ws
+  port: 443
+  server: 213.35.126.38
+  type: vless
+  udp: true
+  uuid: 9744a73b-359d-4524-818d-0935f015692c
+- client-fingerprint: safari
+  flow: xtls-rprx-vision
+  name: SG-vless-9
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  server: 163.128.98.245
+  servername: www.apple.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+- name: HK-vless-9
+  network: tcp
+  port: 443
+  server: 91.199.84.134
+  servername: ekb.eg
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  udp: true
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+- client-fingerprint: chrome
+  name: SG-vless-10
+  network: ws
+  port: 443
+  server: www.garmin.com
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
+- name: HK-vless-10
+  server: 8.217.1.203
+  port: 8443
+  type: vless
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: 0bf55f64
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - name: WARP-1
   type: wireguard
-  server: 162.159.195.85
+  server: 162.159.192.161
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:8b7b:8a6c:45aa:fc6f:c2ae
@@ -372,7 +495,7 @@ proxies:
   udp: true
 - name: WARP-2
   type: wireguard
-  server: 162.159.192.145
+  server: 162.159.192.193
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:8b7b:8a6c:45aa:fc6f:c2ae
@@ -389,7 +512,7 @@ proxies:
   udp: true
 - name: WARP-3
   type: wireguard
-  server: 162.159.192.209
+  server: 162.159.192.81
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:8b7b:8a6c:45aa:fc6f:c2ae
@@ -406,7 +529,7 @@ proxies:
   udp: true
 - name: WARP-JP
   type: wireguard
-  server: 162.159.195.85
+  server: 162.159.192.161
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:8b7b:8a6c:45aa:fc6f:c2ae
@@ -428,46 +551,46 @@ proxy-groups:
   proxies:
   - 自动优选
   - WARP优选
-  - JP-ss-1
-  - JP-ss-2
-  - JP-ss-3
-  - JP-ss-4
-  - JP-ss-5
-  - JP-ss-6
-  - JP-hysteria2-7
-  - KR-ss-1
-  - KR-ss-2
-  - KR-ss-3
-  - KR-hysteria2-4
-  - HK-ss-1
-  - HK-ss-2
+  - HK-vmess-1
+  - JP-hysteria2-1
+  - JP-vless-2
+  - JP-vless-3
+  - JP-vless-4
+  - JP-vmess-5
+  - HK-hysteria2-2
   - HK-hysteria2-3
+  - JP-vmess-6
+  - JP-vmess-7
+  - JP-vmess-8
+  - JP-vmess-9
   - HK-hysteria2-4
-  - HK-ss-5
-  - HK-hysteria2-6
-  - JP-vless-8
-  - JP-vless-9
-  - HK-hysteria2-7
   - JP-vless-10
-  - SG-ss-1
-  - SG-ss-2
-  - SG-ss-3
-  - SG-ss-4
   - JP-vless-11
+  - HK-hysteria2-5
+  - HK-vless-6
+  - KR-vmess-1
+  - KR-vmess-2
+  - KR-vmess-3
+  - KR-vmess-4
+  - KR-vless-5
+  - KR-vless-6
   - JP-vless-12
-  - SG-ss-5
-  - JP-vmess-13
-  - JP-vmess-14
-  - SG-ss-6
-  - SG-ss-7
-  - SG-ss-8
-  - SG-ss-9
-  - SG-ss-10
-  - KR-vmess-5
-  - KR-vmess-6
-  - HK-vmess-8
-  - HK-vmess-9
-  - HK-vmess-10
+  - HK-vmess-7
+  - HK-vless-8
+  - JP-vless-13
+  - SG-vless-1
+  - SG-vless-2
+  - SG-vless-3
+  - SG-vless-4
+  - SG-vless-5
+  - JP-http-14
+  - SG-vless-6
+  - SG-vless-7
+  - SG-vless-8
+  - SG-vless-9
+  - HK-vless-9
+  - SG-vless-10
+  - HK-vless-10
   - WARP-JP
   - WARP-1
   - WARP-2
@@ -476,68 +599,61 @@ proxy-groups:
 - name: 自动优选
   type: url-test
   proxies:
-  - JP-ss-1
-  - JP-ss-2
-  - JP-ss-3
-  - JP-ss-4
-  - JP-ss-5
-  - JP-ss-6
-  - JP-hysteria2-7
-  - KR-ss-1
-  - KR-ss-2
-  - KR-ss-3
-  - KR-hysteria2-4
-  - HK-ss-1
-  - HK-ss-2
+  - HK-vmess-1
+  - JP-hysteria2-1
+  - JP-vless-2
+  - JP-vless-3
+  - JP-vless-4
+  - JP-vmess-5
+  - HK-hysteria2-2
   - HK-hysteria2-3
+  - JP-vmess-6
+  - JP-vmess-7
+  - JP-vmess-8
+  - JP-vmess-9
   - HK-hysteria2-4
-  - HK-ss-5
-  - HK-hysteria2-6
-  - JP-vless-8
-  - JP-vless-9
-  - HK-hysteria2-7
   - JP-vless-10
-  - SG-ss-1
-  - SG-ss-2
-  - SG-ss-3
-  - SG-ss-4
   - JP-vless-11
+  - HK-hysteria2-5
+  - HK-vless-6
+  - KR-vmess-1
+  - KR-vmess-2
+  - KR-vmess-3
+  - KR-vmess-4
+  - KR-vless-5
+  - KR-vless-6
   - JP-vless-12
-  - SG-ss-5
-  - JP-vmess-13
-  - JP-vmess-14
-  - SG-ss-6
-  - SG-ss-7
-  - SG-ss-8
-  - SG-ss-9
-  - SG-ss-10
-  - KR-vmess-5
-  - KR-vmess-6
-  - HK-vmess-8
-  - HK-vmess-9
-  - HK-vmess-10
-  url: https://cp.cloudflare.com/generate_204
+  - HK-vmess-7
+  - HK-vless-8
+  - JP-vless-13
+  - SG-vless-1
+  - SG-vless-2
+  - SG-vless-3
+  - SG-vless-4
+  - SG-vless-5
+  - JP-http-14
+  - SG-vless-6
+  - SG-vless-7
+  - SG-vless-8
+  - SG-vless-9
+  - HK-vless-9
+  - SG-vless-10
+  - HK-vless-10
+  url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   lazy: true
 - name: 日本借道
   type: url-test
   proxies:
-  - JP-ss-1
-  - JP-ss-2
-  - JP-ss-3
-  - JP-ss-4
-  - JP-ss-5
-  - JP-ss-6
-  - JP-hysteria2-7
-  - JP-vless-8
-  - JP-vless-9
+  - JP-vless-3
+  - JP-vless-4
   - JP-vless-10
   - JP-vless-11
   - JP-vless-12
-  - JP-vmess-13
-  - JP-vmess-14
-  url: https://cp.cloudflare.com/generate_204
+  - JP-vless-13
+  - JP-http-14
+  url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   lazy: true
@@ -548,7 +664,7 @@ proxy-groups:
   - WARP-1
   - WARP-2
   - WARP-3
-  url: https://cp.cloudflare.com/generate_204
+  url: http://www.gstatic.com/generate_204
   interval: 600
   lazy: true
 rules:
