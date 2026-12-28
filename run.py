@@ -71,6 +71,10 @@ PROXY_LISTS = [
     ("socks5", "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks5.txt"),
     ("socks5", "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/socks5.txt"),
     ("socks5", "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt"),
+    ("http", "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt"),
+    ("socks5", "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt"),
+    ("http", "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt"),
+    ("socks5", "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/socks5.txt"),
 ]
 
 def fetch_open_proxies(cap=2600):
@@ -101,10 +105,44 @@ def fetch_open_proxies(cap=2600):
         if i < len(socks): mixed.append(socks[i])
     return mixed[:cap]
 
+def _geo_reader():
+    try:
+        import maxminddb
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "maxminddb"], check=False)
+        import maxminddb
+    path = f"{WORK}/Country.mmdb"
+    if not os.path.exists(path) or os.path.getsize(path) < 1000000:
+        r = requests.get("https://github.com/Loyalsoldier/geoip/releases/latest/download/Country.mmdb",
+                         timeout=60)
+        r.raise_for_status(); open(path, "wb").write(r.content)
+    return maxminddb.open_database(path)
+
 def scan_open_proxies(exclude_keys, want=30):
-    cands = [c for c in fetch_open_proxies()
-             if (c["server"], c["port"], c["type"]) not in exclude_keys]
-    print(f"open proxy candidates {len(cands)}")
+    all_cands = fetch_open_proxies(cap=30000)
+    reader = _geo_reader()
+    def cc(ip):
+        try:
+            r = reader.get(ip)
+            return (r or {}).get("country", {}).get("iso_code")
+        except Exception:
+            return None
+    cands = []
+    for c in all_cands:
+        reg = cc(c["server"])
+        if reg in ("JP", "HK", "SG", "KR") and (c["server"], c["port"], c["type"]) not in exclude_keys:
+            c = dict(c); c["_region"] = reg; cands.append(c)
+    # interleave regions/types, cap delay-test load
+    cands.sort(key=lambda c: (c["_region"], c["type"]))
+    mixed, buckets = [], {}
+    for c in cands: buckets.setdefault((c["_region"], c["type"]), []).append(c)
+    while buckets and len(mixed) < 1400:
+        for k in list(buckets):
+            if buckets[k]: mixed.append(buckets[k].pop(0))
+            if not buckets[k]: del buckets[k]
+            if len(mixed) >= 1400: break
+    cands = mixed
+    print(f"open proxy asia candidates {len(cands)} (from {len(all_cands)})")
     if not cands: return []
     proxies = []
     for i, c in enumerate(cands):
@@ -121,26 +159,7 @@ def scan_open_proxies(exclude_keys, want=30):
             for i, d in ex.map(one, range(len(cands))):
                 if d: alive[i] = d
         print(f"open proxies alive {len(alive)}/{len(cands)}")
-        if not alive: return []
-        # geo filter to Asia via ip-api batch
-        ips = sorted({cands[i]["server"] for i in alive})
-        geo = {}
-        for j in range(0, len(ips), 100):
-            batch = ips[j:j + 100]
-            try:
-                r = requests.post("http://ip-api.com/batch?fields=query,countryCode",
-                                  json=[{"query": ip} for ip in batch], timeout=30)
-                for row in r.json():
-                    geo[row["query"]] = row.get("countryCode")
-            except Exception as e:
-                print("geo batch fail", e)
-            time.sleep(1.2)
-        asia = [(alive[i], i) for i in alive
-                if geo.get(cands[i]["server"]) in ("JP", "HK", "SG", "KR")]
-        asia.sort()
-        print(f"open proxies asia {len(asia)}")
-        # retest best 60, keep those passing twice
-        best = asia[:60]
+        best = sorted(((d, i) for i, d in alive.items()))[:80]
         def two(item):
             d, i = item
             return i, d, delay(f"op-{i}", 4500)
@@ -148,9 +167,7 @@ def scan_open_proxies(exclude_keys, want=30):
         with cf.ThreadPoolExecutor(48) as ex:
             for i, d1, d2 in ex.map(two, best):
                 if d2:
-                    c = dict(cands[i])
-                    c["_region"] = geo[c["server"]]
-                    c["_delay1"], c["_delay2"] = d1, d2
+                    c = dict(cands[i]); c["_delay1"], c["_delay2"] = d1, d2
                     kept.append(c)
         kept.sort(key=lambda c: (c["_delay1"] + c["_delay2"]) / 2)
         print(f"open proxies kept {len(kept)}")
