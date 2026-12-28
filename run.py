@@ -57,6 +57,107 @@ def friendly(n):
     if t == "ss": score -= 2
     return score
 
+
+# ---------------- open http/socks proxy pool ----------------
+# User network test: http/socks5 connect, most v2ray types time out.
+# Scan public proxy lists, delay-test with mihomo, keep Asia (JP/HK/SG/KR).
+PROXY_LISTS = [
+    ("http", "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt"),
+    ("http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt"),
+    ("http", "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-https.txt"),
+    ("http", "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/https.txt"),
+    ("socks5", "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt"),
+    ("socks5", "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks5.txt"),
+    ("socks5", "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks5.txt"),
+    ("socks5", "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/socks5.txt"),
+    ("socks5", "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt"),
+]
+
+def fetch_open_proxies(cap=2600):
+    import re as _re
+    seen, out = set(), []
+    for typ, url in PROXY_LISTS:
+        try:
+            r = requests.get(url, timeout=30); r.raise_for_status()
+        except Exception as e:
+            print("proxy list fail", url, e); continue
+        n0 = len(out)
+        for line in r.text.splitlines():
+            m = _re.search(r"(\d{1,3}(?:\.\d{1,3}){3}):(\d{2,5})", line.strip())
+            if not m: continue
+            ip, port = m.group(1), int(m.group(2))
+            if port < 1 or port > 65535: continue
+            key = (typ, ip, port)
+            if key in seen: continue
+            seen.add(key)
+            out.append({"type": typ, "server": ip, "port": port})
+        print(url, "new", len(out) - n0)
+    # interleave http/socks so cap keeps both types
+    http = [x for x in out if x["type"] == "http"]
+    socks = [x for x in out if x["type"] == "socks5"]
+    mixed = []
+    for i in range(max(len(http), len(socks))):
+        if i < len(http): mixed.append(http[i])
+        if i < len(socks): mixed.append(socks[i])
+    return mixed[:cap]
+
+def scan_open_proxies(exclude_keys, want=30):
+    cands = [c for c in fetch_open_proxies()
+             if (c["server"], c["port"], c["type"]) not in exclude_keys]
+    print(f"open proxy candidates {len(cands)}")
+    if not cands: return []
+    proxies = []
+    for i, c in enumerate(cands):
+        px = {"name": f"op-{i}", "type": c["type"], "server": c["server"], "port": c["port"]}
+        if c["type"] == "socks5": px["udp"] = True
+        proxies.append(px)
+    proc = start_mihomo(proxies, [{"name": "G", "type": "select",
+                                   "proxies": [p["name"] for p in proxies]}], "test-open.yaml")
+    try:
+        def one(i):
+            return i, delay(f"op-{i}", 4500)
+        alive = {}
+        with cf.ThreadPoolExecutor(96) as ex:
+            for i, d in ex.map(one, range(len(cands))):
+                if d: alive[i] = d
+        print(f"open proxies alive {len(alive)}/{len(cands)}")
+        if not alive: return []
+        # geo filter to Asia via ip-api batch
+        ips = sorted({cands[i]["server"] for i in alive})
+        geo = {}
+        for j in range(0, len(ips), 100):
+            batch = ips[j:j + 100]
+            try:
+                r = requests.post("http://ip-api.com/batch?fields=query,countryCode",
+                                  json=[{"query": ip} for ip in batch], timeout=30)
+                for row in r.json():
+                    geo[row["query"]] = row.get("countryCode")
+            except Exception as e:
+                print("geo batch fail", e)
+            time.sleep(1.2)
+        asia = [(alive[i], i) for i in alive
+                if geo.get(cands[i]["server"]) in ("JP", "HK", "SG", "KR")]
+        asia.sort()
+        print(f"open proxies asia {len(asia)}")
+        # retest best 60, keep those passing twice
+        best = asia[:60]
+        def two(item):
+            d, i = item
+            return i, d, delay(f"op-{i}", 4500)
+        kept = []
+        with cf.ThreadPoolExecutor(48) as ex:
+            for i, d1, d2 in ex.map(two, best):
+                if d2:
+                    c = dict(cands[i])
+                    c["_region"] = geo[c["server"]]
+                    c["_delay1"], c["_delay2"] = d1, d2
+                    kept.append(c)
+        kept.sort(key=lambda c: (c["_delay1"] + c["_delay2"]) / 2)
+        print(f"open proxies kept {len(kept)}")
+        return kept[:want]
+    finally:
+        proc.terminate()
+
 # ---------------- nodes ----------------
 def cmd_nodes(cap=320):
     import glob as _g
@@ -113,6 +214,13 @@ def cmd_nodes(cap=320):
             for n in final:
                 if len(keep) >= 12: break
                 if n not in keep: keep.append(n)
+        try:
+            exclude = {(n["server"], n.get("port"), n["type"]) for n in keep}
+            extra = scan_open_proxies(exclude, want=max(0, 40 - len(keep)))
+            print(f"merging {len(extra)} open proxies")
+            keep = keep + extra
+        except Exception as e:
+            print("open proxy scan failed, keeping node selection only:", e)
         keep.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         json.dump(keep, open(f"{WORK}/selected.json", "w"), ensure_ascii=False)
         for n in keep:
