@@ -164,7 +164,7 @@ def scan_open_proxies(exclude_keys, want=30):
                 if d: alive[i] = d
         OPEN_STATS["alive"] = len(alive)
         print(f"open proxies alive {len(alive)}/{len(cands)}")
-        best = sorted(((d, i) for i, d in alive.items()))[:120]
+        best = sorted(((d, i) for i, d in alive.items()))[:240]
         def two(item):
             d, i = item
             return i, d, delay(f"op-{i}", 6000, ctrl="http://127.0.0.1:9100")
@@ -182,7 +182,7 @@ def scan_open_proxies(exclude_keys, want=30):
         proc.terminate()
 
 # ---------------- nodes ----------------
-def cmd_nodes(cap=320):
+def cmd_nodes(cap=650):
     import glob as _g
     nodes = [n for f in sorted(_g.glob(f"{WORK}/nodes*.json")) for n in json.load(open(f))]
     # dedupe same server:port:type, TCP types first, round-robin by region
@@ -205,14 +205,14 @@ def cmd_nodes(cap=320):
     proc = start_mihomo(proxies, [{"name": "G", "type": "select",
                                    "proxies": [p["name"] for p in proxies]}], "test-nodes.yaml")
     try:
-        with cf.ThreadPoolExecutor(24) as ex:
+        with cf.ThreadPoolExecutor(48) as ex:
             results = dict(zip([p["name"] for p in proxies],
                                ex.map(lambda p: delay(p["name"]), proxies)))
         alive = {k: v for k, v in results.items() if v}
         print(f"pass1 alive {len(alive)}/{len(proxies)}")
         # retest best 90 to confirm stability
-        best = sorted(alive, key=lambda k: (-friendly(meta[k]), alive[k]))[:120]
-        with cf.ThreadPoolExecutor(24) as ex:
+        best = sorted(alive, key=lambda k: (-friendly(meta[k]), alive[k]))[:240]
+        with cf.ThreadPoolExecutor(48) as ex:
             second = dict(zip(best, ex.map(lambda n: delay(n), best)))
         final = []
         for name in best:
@@ -221,25 +221,21 @@ def cmd_nodes(cap=320):
                 final.append(n)
         final.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         # keep ~40 balanced by region (runner location skews raw ranking)
-        # user test 2026-12-28: only http/socks5/ws connected, vmess/vless-tcp
-        # all timed out -> keep friendly>=4 only, up to 40
-        quota = {"JP": 16, "HK": 12, "SG": 10, "KR": 8}
+        # 2026-12-29 user: client supports all types, loosen filter,
+        # aggregate as many as possible; friendly score only orders priority
+        quota = {"JP": 30, "HK": 25, "SG": 25, "KR": 15}
         final.sort(key=lambda n: (-friendly(n), (n["_delay1"] + n["_delay2"]) / 2))
-        pool = [n for n in final if friendly(n) >= 4]
+        pool = final
         keep, counts = [], {}
         for n in pool:
             if counts.get(n["_region"], 0) < quota.get(n["_region"], 0):
                 keep.append(n); counts[n["_region"]] = counts.get(n["_region"], 0) + 1
         for n in pool:
-            if len(keep) >= 40: break
+            if len(keep) >= 80: break
             if n not in keep: keep.append(n)
-        if len(keep) < 12:  # too few usable types: top up with next best
-            for n in final:
-                if len(keep) >= 12: break
-                if n not in keep: keep.append(n)
         try:
             exclude = {(n["server"], n.get("port"), n["type"]) for n in keep}
-            extra = scan_open_proxies(exclude, want=max(0, 40 - len(keep)))
+            extra = scan_open_proxies(exclude, want=max(0, 160 - len(keep)))
             print(f"merging {len(extra)} open proxies")
             keep = keep + extra
         except Exception as e:
@@ -348,6 +344,7 @@ def cmd_refresh():
         "https://raw.githubusercontent.com/free-nodes/clashfree/main/sub.yml",
         "https://raw.githubusercontent.com/clashv2ray-hub/clashfree/main/clash.yaml",
         "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
+        "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
     ]
     region_pats = [("JP", r"日本|东京|大阪|🇯🇵|\bJP\b|Japan|Tokyo|Osaka"),
                    ("KR", r"韩国|首尔|🇰🇷|\bKR\b|Korea|Seoul"),
@@ -427,7 +424,8 @@ def cmd_refresh():
             return None
         return None
     for url in ["https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
-                "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"]:
+                "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
+                "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"]:
         try:
             r = requests.get(url, timeout=30); r.raise_for_status(); txt = r.text
             if "://" not in txt[:300]:
