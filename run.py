@@ -40,8 +40,19 @@ def delay(name, timeout_ms=6000):
     except Exception:
         return None
 
+def friendly(n):
+    """Score for survivability from CN networks: TLS on 443-like ports,
+    ws/grpc transport; plain ss on odd ports scores 0 (easily blocked)."""
+    score = 0
+    if n.get("port") in (443, 8443, 2053, 2083, 2087, 2096): score += 2
+    if n.get("tls"): score += 2
+    if n.get("network") in ("ws", "grpc"): score += 2
+    if n.get("type") in ("trojan", "anytls") and n.get("tls"): score += 1
+    if n.get("type") == "ss": score -= 2
+    return score
+
 # ---------------- nodes ----------------
-def cmd_nodes(cap=240):
+def cmd_nodes(cap=320):
     import glob as _g
     nodes = [n for f in sorted(_g.glob(f"{WORK}/nodes*.json")) for n in json.load(open(f))]
     # dedupe same server:port:type, TCP types first, round-robin by region
@@ -50,7 +61,7 @@ def cmd_nodes(cap=240):
         k = (n["server"], n.get("port"), n["type"])
         if k in seen: continue
         seen.add(k); uniq.append(n)
-    by_reg = {r: [n for n in uniq if n["_region"] == r] for r in ("JP", "HK", "SG", "KR")}
+    by_reg = {r: sorted([n for n in uniq if n["_region"] == r], key=friendly, reverse=True) for r in ("JP", "HK", "SG", "KR")}
     sel = []
     while len(sel) < cap and any(by_reg.values()):
         for r in ("JP", "HK", "SG", "KR"):
@@ -70,7 +81,7 @@ def cmd_nodes(cap=240):
         alive = {k: v for k, v in results.items() if v}
         print(f"pass1 alive {len(alive)}/{len(proxies)}")
         # retest best 90 to confirm stability
-        best = sorted(alive, key=alive.get)[:90]
+        best = sorted(alive, key=lambda k: (-friendly(meta[k]), alive[k]))[:120]
         with cf.ThreadPoolExecutor(24) as ex:
             second = dict(zip(best, ex.map(lambda n: delay(n), best)))
         final = []
@@ -81,6 +92,7 @@ def cmd_nodes(cap=240):
         final.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         # keep ~40 balanced by region (runner location skews raw ranking)
         quota = {"JP": 14, "HK": 10, "SG": 10, "KR": 6}
+        final.sort(key=lambda n: (-friendly(n), (n["_delay1"] + n["_delay2"]) / 2))
         keep, counts = [], {}
         for n in final:
             if counts.get(n["_region"], 0) < quota.get(n["_region"], 0):
@@ -235,7 +247,9 @@ def cmd_assemble(out=None):
         p = {k: v for k, v in n.items() if not k.startswith("_")}
         p["name"] = f"{n['_region']}-{n['type']}-{counters[n['_region']]}"
         proxies.append(p); free_names.append(p["name"])
-        if n["_region"] == "JP": jp_names.append(p["name"])
+        if n["_region"] == "JP" and friendly(n) >= 4: jp_names.append(p["name"])
+    if not jp_names:
+        jp_names = [p["name"] for p in proxies if p["name"].startswith("JP-")]
     warp_names = []
     for i, ip in enumerate(warp["chosen"], 1):
         proxies.append(warp_proxy(f"WARP-{i}", ip, acct)); warp_names.append(f"WARP-{i}")
@@ -248,17 +262,18 @@ def cmd_assemble(out=None):
         "dns": {"enable": True, "ipv6": True, "enhanced-mode": "fake-ip",
                 "fake-ip-range": "198.18.0.1/16",
                 "nameserver": ["223.5.5.5", "119.29.29.29"],
+                "proxy-server-nameserver": ["https://dns.alidns.com/dns-query", "223.5.5.5"],
                 "fallback": ["1.1.1.1", "8.8.8.8"]},
         "proxies": proxies,
         "proxy-groups": [
             {"name": "节点选择", "type": "select",
              "proxies": ["自动优选", "WARP优选"] + free_names + warp_names + ["DIRECT"]},
             {"name": "自动优选", "type": "url-test", "proxies": free_names,
-             "url": TEST_URL, "interval": 300, "tolerance": 50, "lazy": True},
+             "url": "http://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "lazy": True},
             {"name": "日本借道", "type": "url-test", "proxies": jp_names,
-             "url": TEST_URL, "interval": 300, "tolerance": 50, "lazy": True},
+             "url": "http://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "lazy": True},
             {"name": "WARP优选", "type": "fallback", "proxies": warp_names,
-             "url": TEST_URL, "interval": 600, "lazy": True},
+             "url": "http://www.gstatic.com/generate_204", "interval": 600, "lazy": True},
         ],
         "rules": ["GEOIP,CN,DIRECT", "MATCH,节点选择"],
     }
