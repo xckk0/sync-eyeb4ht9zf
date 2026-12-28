@@ -274,63 +274,12 @@ def warp_proxy(name, server, acct, dialer=None):
     return p
 
 def cmd_warp():
-    ips = [f"162.159.{b}.{i}" for b in (192, 193, 195) for i in range(1, 255)]
-    def ping(ip):
-        r = subprocess.run(["sudo", "-n", "ping", "-c", "2", "-W", "1", "-i", "0.2", ip],
-                           capture_output=True, text=True)
-        if r.returncode != 0: return None
-        for line in r.stdout.splitlines():
-            if "rtt" in line or "round-trip" in line:
-                return float(line.split("=")[1].split("/")[1])
-        return 9999.0
-    with cf.ThreadPoolExecutor(64) as ex:
-        pings = {ip: v for ip, v in zip(ips, ex.map(ping, ips)) if v}
-    print(f"ping alive {len(pings)}/{len(ips)}")
-    if pings:
-        shortlist = [ip for ip, _ in sorted(pings.items(), key=lambda x: x[1])[:36]]
-    else:  # ICMP unavailable: stride-sample, real handshake test decides
-        print("ping unavailable, stride sampling for handshake test")
-        shortlist = ips[::16]
-    acct = warp_account()
-    proxies = [warp_proxy(f"warp-cand-{i}", ip, acct) for i, ip in enumerate(shortlist)]
-    proc = start_mihomo(proxies, [{"name": "G", "type": "select",
-                                   "proxies": [p["name"] for p in proxies]}], "test-warp.yaml")
-    try:
-        first = {}
-        for p, ip in zip(proxies, shortlist):      # sequential: shared key
-            d = delay(p["name"], 8000); print(ip, d)
-            if d: first[ip] = d
-        finalists = [ip for ip, _ in sorted(first.items(), key=lambda x: x[1])[:10]]
-        scores = {}
-        for ip in finalists:
-            name = f"warp-cand-{shortlist.index(ip)}"
-            runs = [delay(name, 8000) for _ in range(4)]   # sequential 4x
-            ok = [r for r in runs if r]
-            scores[ip] = {"runs": runs, "ok": len(ok),
-                          "median": statistics.median(ok) if ok else None}
-            print("finalist", ip, scores[ip])
-        ranked = sorted((s for s in scores.items() if s[1]["ok"] >= 3),
-                        key=lambda x: x[1]["median"])
-        chosen = [ip for ip, _ in ranked[:3]]
-        # colo via best entry through mihomo mixed port
-        colo = None
-        if chosen:
-            sel = requests.put(f"{CTRL}/proxies/G", json={"name": f"warp-cand-{shortlist.index(chosen[0])}"})
-            print("select warp for trace:", sel.status_code)
-            try:
-                sess = requests.Session(); sess.trust_env = False
-                t = sess.get("https://cp.cloudflare.com/cdn-cgi/trace",
-                             proxies={"http": "http://127.0.0.1:7899",
-                                      "https": "http://127.0.0.1:7899"}, timeout=20).text
-                colo = dict(l.split("=", 1) for l in t.strip().splitlines() if "=" in l)
-            except Exception as e: print("trace fail", e)
-        json.dump({"pings": pings, "first": first, "scores": scores,
-                   "chosen": chosen, "trace": colo},
-                  open(f"{WORK}/scan.json", "w"))
-        print("chosen", chosen, "trace", colo)
-    finally:
-        proc.terminate()
-
+    # 2026-12-29 user: scanned WARP entries don't connect on his network;
+    # use these three fixed public endpoints, no scanning/speed test.
+    chosen = ["162.159.192.214", "162.159.192.184", "162.159.192.227"]
+    json.dump({"pings": {}, "first": {}, "scores": {}, "chosen": chosen, "trace": None},
+              open(f"{WORK}/scan.json", "w"))
+    print("warp fixed entries", chosen)
 
 # ---------------- refresh candidates ----------------
 def cmd_refresh():
