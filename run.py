@@ -132,17 +132,17 @@ def scan_open_proxies(exclude_keys, want=30):
     cands = []
     for c in all_cands:
         reg = cc(c["server"])
-        if reg in ("JP", "HK", "SG", "KR") and (c["server"], c["port"], c["type"]) not in exclude_keys:
+        if reg in ("JP", "HK", "SG", "KR", "TW", "MY", "TH", "VN", "ID", "PH") and (c["server"], c["port"], c["type"]) not in exclude_keys:
             c = dict(c); c["_region"] = reg; cands.append(c)
     # interleave regions/types, cap delay-test load
     cands.sort(key=lambda c: (c["_region"], c["type"]))
     mixed, buckets = [], {}
     for c in cands: buckets.setdefault((c["_region"], c["type"]), []).append(c)
-    while buckets and len(mixed) < 1400:
+    while buckets and len(mixed) < 2600:
         for k in list(buckets):
             if buckets[k]: mixed.append(buckets[k].pop(0))
             if not buckets[k]: del buckets[k]
-            if len(mixed) >= 1400: break
+            if len(mixed) >= 2600: break
     cands = mixed
     OPEN_STATS["asia_candidates"] = len(cands)
     print(f"open proxy asia candidates {len(cands)} (from {len(all_cands)})")
@@ -157,7 +157,7 @@ def scan_open_proxies(exclude_keys, want=30):
                         ctrl_port=9100, mixed_port=7900)
     try:
         def one(i):
-            return i, delay(f"op-{i}", 4500, ctrl="http://127.0.0.1:9100")
+            return i, delay(f"op-{i}", 7000, ctrl="http://127.0.0.1:9100")
         alive = {}
         with cf.ThreadPoolExecutor(64) as ex:
             for i, d in ex.map(one, range(len(cands))):
