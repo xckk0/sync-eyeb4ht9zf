@@ -17,8 +17,8 @@ MIHOMO = os.environ.get("MIHOMO_BIN", f"{BASE}/tools/mihomo")
 TEST_URL = "https://cp.cloudflare.com/generate_204"
 CTRL = "http://127.0.0.1:9099"
 
-def start_mihomo(proxies, groups, fname):
-    cfg = {"mixed-port": 7899, "external-controller": "127.0.0.1:9099",
+def start_mihomo(proxies, groups, fname, ctrl_port=9099, mixed_port=7899):
+    cfg = {"mixed-port": mixed_port, "external-controller": f"127.0.0.1:{ctrl_port}",
            "mode": "rule", "log-level": "warning", "ipv6": True,
            "proxies": proxies, "proxy-groups": groups, "rules": ["MATCH," + groups[0]["name"]]}
     path = f"{WORK}/{fname}"
@@ -28,13 +28,13 @@ def start_mihomo(proxies, groups, fname):
                             stderr=subprocess.STDOUT)
     for _ in range(60):
         try:
-            requests.get(CTRL + "/version", timeout=2); return proc
+            requests.get(f"http://127.0.0.1:{ctrl_port}/version", timeout=2); return proc
         except Exception: time.sleep(0.5)
     raise RuntimeError("mihomo did not start")
 
-def delay(name, timeout_ms=6000):
+def delay(name, timeout_ms=6000, ctrl=CTRL):
     try:
-        r = requests.get(f"{CTRL}/proxies/{urllib.parse.quote(name, safe='')}/delay",
+        r = requests.get(f"{ctrl}/proxies/{urllib.parse.quote(name, safe='')}/delay",
                          params={"url": TEST_URL, "timeout": timeout_ms}, timeout=timeout_ms/1000 + 5)
         return r.json().get("delay") if r.status_code == 200 else None
     except Exception:
@@ -153,10 +153,11 @@ def scan_open_proxies(exclude_keys, want=30):
         if c["type"] == "socks5": px["udp"] = True
         proxies.append(px)
     proc = start_mihomo(proxies, [{"name": "G", "type": "select",
-                                   "proxies": [p["name"] for p in proxies]}], "test-open.yaml")
+                                   "proxies": [p["name"] for p in proxies]}], "test-open.yaml",
+                        ctrl_port=9100, mixed_port=7900)
     try:
         def one(i):
-            return i, delay(f"op-{i}", 4500)
+            return i, delay(f"op-{i}", 4500, ctrl="http://127.0.0.1:9100")
         alive = {}
         with cf.ThreadPoolExecutor(64) as ex:
             for i, d in ex.map(one, range(len(cands))):
@@ -166,7 +167,7 @@ def scan_open_proxies(exclude_keys, want=30):
         best = sorted(((d, i) for i, d in alive.items()))[:120]
         def two(item):
             d, i = item
-            return i, d, delay(f"op-{i}", 6000)
+            return i, d, delay(f"op-{i}", 6000, ctrl="http://127.0.0.1:9100")
         kept = []
         with cf.ThreadPoolExecutor(48) as ex:
             for i, d1, d2 in ex.map(two, best):
