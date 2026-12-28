@@ -12,404 +12,404 @@
    "name": "JP-ss",
    "server": "66.163.114.244",
    "port": 19999,
-   "delay1": 86,
-   "delay2": 89
+   "delay1": 130,
+   "delay2": 131
   },
   {
    "name": "JP-ss",
    "server": "149.88.103.207",
    "port": 19999,
-   "delay1": 408,
-   "delay2": 422
+   "delay1": 481,
+   "delay2": 483
   },
   {
    "name": "JP-ss",
-   "server": "47.91.15.175",
+   "server": "8.216.9.190",
    "port": 5555,
-   "delay1": 420,
-   "delay2": 417
-  },
-  {
-   "name": "JP-ss",
-   "server": "8.216.18.189",
-   "port": 5555,
-   "delay1": 417,
-   "delay2": 423
-  },
-  {
-   "name": "JP-ss",
-   "server": "8.216.18.167",
-   "port": 5555,
-   "delay1": 421,
-   "delay2": 419
-  },
-  {
-   "name": "JP-hysteria2",
-   "server": "129.225.181.46",
-   "port": 8443,
-   "delay1": 593,
-   "delay2": 290
-  },
-  {
-   "name": "JP-ss",
-   "server": "82.47.148.9",
-   "port": 19999,
-   "delay1": 419,
-   "delay2": 468
-  },
-  {
-   "name": "KR-ss",
-   "server": "141.164.37.134",
-   "port": 19999,
-   "delay1": 475,
-   "delay2": 476
-  },
-  {
-   "name": "KR-ss",
-   "server": "158.247.239.153",
-   "port": 19999,
-   "delay1": 478,
-   "delay2": 480
-  },
-  {
-   "name": "KR-ss",
-   "server": "141.164.54.56",
-   "port": 19999,
-   "delay1": 484,
-   "delay2": 474
-  },
-  {
-   "name": "JP-ss",
-   "server": "82.47.148.18",
-   "port": 19999,
-   "delay1": 526,
-   "delay2": 459
-  },
-  {
-   "name": "KR-hysteria2",
-   "server": "132.226.226.189",
-   "port": 50160,
-   "delay1": 661,
-   "delay2": 347
-  },
-  {
-   "name": "JP-ss",
-   "server": "8.216.17.189",
-   "port": 5555,
-   "delay1": 594,
-   "delay2": 428
+   "delay1": 490,
+   "delay2": 491
   },
   {
    "name": "JP-ss",
    "server": "163.8.44.9",
    "port": 19999,
-   "delay1": 525,
-   "delay2": 532
+   "delay1": 498,
+   "delay2": 501
   },
   {
-   "name": "HK-ss",
-   "server": "151.247.44.9",
+   "name": "JP-ss",
+   "server": "82.47.148.9",
    "port": 19999,
-   "delay1": 550,
-   "delay2": 548
+   "delay1": 502,
+   "delay2": 498
   },
   {
-   "name": "JP-vless",
-   "server": "140.245.91.236",
-   "port": 52923,
-   "delay1": 548,
-   "delay2": 552
-  },
-  {
-   "name": "JP-vless",
-   "server": "38.207.136.179",
-   "port": 443,
-   "delay1": 558,
-   "delay2": 547
-  },
-  {
-   "name": "HK-ss",
-   "server": "151.247.44.18",
+   "name": "JP-ss",
+   "server": "82.47.148.18",
    "port": 19999,
-   "delay1": 557,
-   "delay2": 550
+   "delay1": 517,
+   "delay2": 515
   },
   {
-   "name": "JP-vmess",
-   "server": "82.47.148.15",
-   "port": 11371,
-   "delay1": 557,
-   "delay2": 555
+   "name": "JP-hysteria2",
+   "server": "129.225.181.46",
+   "port": 8443,
+   "delay1": 714,
+   "delay2": 357
   },
   {
-   "name": "JP-vless",
-   "server": "85.234.83.253",
-   "port": 443,
-   "delay1": 557,
+   "name": "KR-ss",
+   "server": "158.247.239.153",
+   "port": 19999,
+   "delay1": 554,
+   "delay2": 558
+  },
+  {
+   "name": "KR-ss",
+   "server": "141.164.54.56",
+   "port": 19999,
+   "delay1": 556,
+   "delay2": 556
+  },
+  {
+   "name": "KR-ss",
+   "server": "141.164.37.134",
+   "port": 19999,
+   "delay1": 556,
    "delay2": 557
   },
   {
-   "name": "HK-hysteria2",
-   "server": "202.146.222.54",
-   "port": 443,
-   "delay1": 750,
-   "delay2": 376
-  },
-  {
-   "name": "HK-hysteria2",
-   "server": "202.146.222.29",
-   "port": 443,
-   "delay1": 757,
-   "delay2": 384
-  },
-  {
-   "name": "HK-hysteria2",
-   "server": "192.253.229.199",
-   "port": 443,
-   "delay1": 758,
-   "delay2": 385
+   "name": "KR-hysteria2",
+   "server": "132.226.226.189",
+   "port": 50160,
+   "delay1": 826,
+   "delay2": 390
   },
   {
    "name": "HK-ss",
    "server": "87.83.171.18",
    "port": 19999,
-   "delay1": 563,
-   "delay2": 583
+   "delay1": 619,
+   "delay2": 625
+  },
+  {
+   "name": "HK-ss",
+   "server": "151.247.44.9",
+   "port": 19999,
+   "delay1": 625,
+   "delay2": 625
+  },
+  {
+   "name": "HK-hysteria2",
+   "server": "202.146.222.54",
+   "port": 443,
+   "delay1": 839,
+   "delay2": 427
   },
   {
    "name": "HK-hysteria2",
    "server": "202.146.222.89",
    "port": 443,
-   "delay1": 799,
-   "delay2": 397
+   "delay1": 842,
+   "delay2": 424
   },
   {
-   "name": "SG-ss",
-   "server": "178.83.114.108",
+   "name": "HK-ss",
+   "server": "151.247.44.18",
    "port": 19999,
-   "delay1": 601,
-   "delay2": 601
+   "delay1": 633,
+   "delay2": 635
   },
   {
    "name": "HK-hysteria2",
-   "server": "31.57.248.176",
-   "port": 50160,
-   "delay1": 735,
-   "delay2": 467
+   "server": "202.146.222.29",
+   "port": 443,
+   "delay1": 842,
+   "delay2": 426
   },
   {
-   "name": "SG-ss",
-   "server": "91.124.168.18",
-   "port": 19999,
-   "delay1": 604,
-   "delay2": 602
+   "name": "JP-vless",
+   "server": "140.245.91.236",
+   "port": 52923,
+   "delay1": 641,
+   "delay2": 641
   },
   {
-   "name": "SG-ss",
-   "server": "91.124.168.9",
-   "port": 19999,
-   "delay1": 605,
-   "delay2": 601
+   "name": "JP-vless",
+   "server": "38.207.136.179",
+   "port": 443,
+   "delay1": 644,
+   "delay2": 638
   },
   {
-   "name": "SG-ss",
-   "server": "15.235.212.184",
-   "port": 19999,
-   "delay1": 609,
-   "delay2": 597
+   "name": "HK-hysteria2",
+   "server": "192.253.229.199",
+   "port": 443,
+   "delay1": 857,
+   "delay2": 432
   },
   {
-   "name": "SG-ss",
-   "server": "217.119.143.11",
-   "port": 19999,
-   "delay1": 615,
-   "delay2": 604
-  },
-  {
-   "name": "SG-ss",
-   "server": "87.229.48.9",
-   "port": 19999,
-   "delay1": 616,
-   "delay2": 607
+   "name": "JP-vless",
+   "server": "103.137.215.121",
+   "port": 443,
+   "delay1": 655,
+   "delay2": 652
   },
   {
    "name": "SG-ss",
    "server": "217.119.143.20",
    "port": 19999,
-   "delay1": 618,
-   "delay2": 609
+   "delay1": 654,
+   "delay2": 658
   },
   {
    "name": "SG-ss",
    "server": "164.37.216.18",
    "port": 19999,
-   "delay1": 615,
-   "delay2": 617
+   "delay1": 657,
+   "delay2": 656
+  },
+  {
+   "name": "SG-ss",
+   "server": "217.119.143.11",
+   "port": 19999,
+   "delay1": 659,
+   "delay2": 657
+  },
+  {
+   "name": "SG-ss",
+   "server": "95.134.118.18",
+   "port": 19999,
+   "delay1": 660,
+   "delay2": 656
+  },
+  {
+   "name": "JP-vless",
+   "server": "85.234.83.253",
+   "port": 443,
+   "delay1": 653,
+   "delay2": 665
+  },
+  {
+   "name": "JP-vless",
+   "server": "82.47.148.34",
+   "port": 52014,
+   "delay1": 661,
+   "delay2": 657
+  },
+  {
+   "name": "SG-ss",
+   "server": "87.229.48.9",
+   "port": 19999,
+   "delay1": 657,
+   "delay2": 663
+  },
+  {
+   "name": "JP-vmess",
+   "server": "82.47.148.33",
+   "port": 11371,
+   "delay1": 666,
+   "delay2": 665
+  },
+  {
+   "name": "JP-vmess",
+   "server": "82.47.148.6",
+   "port": 11371,
+   "delay1": 664,
+   "delay2": 668
+  },
+  {
+   "name": "SG-ss",
+   "server": "178.83.114.108",
+   "port": 19999,
+   "delay1": 667,
+   "delay2": 668
   },
   {
    "name": "SG-ss",
    "server": "178.83.114.90",
    "port": 19999,
-   "delay1": 601,
-   "delay2": 633
+   "delay1": 673,
+   "delay2": 670
+  },
+  {
+   "name": "SG-ss",
+   "server": "91.124.168.18",
+   "port": 19999,
+   "delay1": 670,
+   "delay2": 682
+  },
+  {
+   "name": "SG-ss",
+   "server": "15.235.212.184",
+   "port": 19999,
+   "delay1": 680,
+   "delay2": 674
+  },
+  {
+   "name": "SG-ss",
+   "server": "158.173.142.9",
+   "port": 19999,
+   "delay1": 672,
+   "delay2": 687
   },
   {
    "name": "KR-vmess",
-   "server": "158.247.239.153",
+   "server": "158.247.218.240",
    "port": 1270,
-   "delay1": 636,
-   "delay2": 634
+   "delay1": 735,
+   "delay2": 736
   },
   {
    "name": "KR-vmess",
-   "server": "158.247.233.85",
+   "server": "141.164.54.56",
    "port": 11371,
-   "delay1": 638,
-   "delay2": 636
-  },
-  {
-   "name": "SG-vmess",
-   "server": "149.88.23.207",
-   "port": 18000,
-   "delay1": 612,
-   "delay2": 669
-  },
-  {
-   "name": "HK-vmess",
-   "server": "151.247.44.6",
-   "port": 11371,
-   "delay1": 732,
-   "delay2": 731
+   "delay1": 741,
+   "delay2": 739
   },
   {
    "name": "HK-vmess",
    "server": "151.247.44.15",
    "port": 11371,
-   "delay1": 741,
-   "delay2": 739
+   "delay1": 828,
+   "delay2": 827
+  },
+  {
+   "name": "HK-vmess",
+   "server": "151.247.44.6",
+   "port": 11371,
+   "delay1": 830,
+   "delay2": 826
+  },
+  {
+   "name": "HK-vmess",
+   "server": "151.247.44.8",
+   "port": 1270,
+   "delay1": 831,
+   "delay2": 836
   }
  ],
  "warp_chosen": [
+  "162.159.195.85",
   "162.159.192.145",
-  "162.159.192.177",
-  "162.159.195.85"
+  "162.159.192.209"
  ],
  "warp_scores": {
-  "162.159.193.179": {
+  "162.159.192.65": {
    "runs": [
-    29,
-    27,
-    30,
-    30
+    13,
+    12,
+    12,
+    12
    ],
    "ok": 4,
-   "median": 29.5
+   "median": 12.0
   },
-  "162.159.195.165": {
+  "162.159.195.37": {
    "runs": [
-    null,
-    3032,
-    26,
-    27
-   ],
-   "ok": 3,
-   "median": 27
-  },
-  "162.159.193.99": {
-   "runs": [
-    28,
-    27,
-    29,
-    27
+    14,
+    14,
+    13,
+    14
    ],
    "ok": 4,
-   "median": 27.5
+   "median": 14.0
   },
-  "162.159.195.245": {
+  "162.159.192.193": {
    "runs": [
-    null,
-    7029,
-    29,
-    28
-   ],
-   "ok": 3,
-   "median": 29
-  },
-  "162.159.192.177": {
-   "runs": [
-    25,
-    25,
-    25,
-    26
+    12,
+    12,
+    14,
+    15
    ],
    "ok": 4,
-   "median": 25.0
+   "median": 13.0
   },
-  "162.159.192.49": {
+  "162.159.195.21": {
    "runs": [
-    30,
-    27,
-    27,
-    30
+    13,
+    13,
+    12,
+    12
    ],
    "ok": 4,
-   "median": 28.5
-  },
-  "162.159.192.113": {
-   "runs": [
-    26,
-    28,
-    28,
-    25
-   ],
-   "ok": 4,
-   "median": 27.0
-  },
-  "162.159.192.145": {
-   "runs": [
-    28,
-    24,
-    24,
-    24
-   ],
-   "ok": 4,
-   "median": 24.0
+   "median": 12.5
   },
   "162.159.195.85": {
    "runs": [
-    26,
-    26,
-    26,
-    25
+    11,
+    11,
+    10,
+    11
    ],
    "ok": 4,
-   "median": 26.0
+   "median": 11.0
   },
-  "162.159.195.149": {
+  "162.159.192.209": {
    "runs": [
-    26,
-    26,
-    28,
-    26
+    11,
+    12,
+    11,
+    12
    ],
    "ok": 4,
-   "median": 26.0
+   "median": 11.5
+  },
+  "162.159.192.145": {
+   "runs": [
+    12,
+    12,
+    10,
+    10
+   ],
+   "ok": 4,
+   "median": 11.0
+  },
+  "162.159.192.225": {
+   "runs": [
+    12,
+    12,
+    12,
+    13
+   ],
+   "ok": 4,
+   "median": 12.0
+  },
+  "162.159.192.81": {
+   "runs": [
+    14,
+    13,
+    12,
+    13
+   ],
+   "ok": 4,
+   "median": 13.0
+  },
+  "162.159.192.113": {
+   "runs": [
+    74,
+    11,
+    11,
+    14
+   ],
+   "ok": 4,
+   "median": 12.5
   }
  },
  "warp_trace": {
-  "fl": "1380f20",
+  "fl": "925f113",
   "h": "cp.cloudflare.com",
-  "ip": "172.134.220.137",
-  "ts": "1798458572.000",
+  "ip": "104.28.196.78",
+  "ts": "1798458882.000",
   "visit_scheme": "https",
   "uag": "python-requests/2.34.2",
-  "colo": "MSP",
-  "sliver": "none",
+  "colo": "IAD",
+  "sliver": "050-tier1",
   "http": "http/1.1",
   "loc": "US",
   "tls": "TLSv1.3",
   "sni": "plaintext",
-  "warp": "off",
+  "warp": "on",
   "gateway": "off",
   "rbi": "off",
   "bext": "off",
