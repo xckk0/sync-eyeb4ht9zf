@@ -39,50 +39,25 @@ proxies:
     headers:
       Host: 202.85.53.7
     path: /?ed=2560
-- name: KR-vless-1
-  network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
-- name: JP-http-2
-  port: 443
-  server: 18.182.134.122
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: JP-socks5-3
+- name: JP-socks5-2
   type: socks5
   server: 103.248.150.66
   port: 42000
   username: paZFN3JA
   password: EGJDy5Kg
   udp: true
-- name: JP-http-4
-  type: http
-  server: fan.571589.xyz
+- name: JP-http-3
   port: 443
-  username: 'null'
-  password: 'null'
+  server: 18.182.134.122
+  skip-cert-verify: true
   tls: true
+  type: http
+- name: KR-socks5-1
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+  udp: true
 - name: SG-vless-1
-  network: ws
-  port: 2053
-  server: 217.142.185.237
-  type: vless
-  udp: true
-  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
-- name: SG-vless-2
-  network: ws
-  port: 443
-  server: 158.178.233.216
-  type: vless
-  udp: true
-  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
-- name: SG-vless-3
   network: ws
   port: 443
   server: 213.35.126.38
@@ -93,6 +68,27 @@ proxies:
     headers:
       Host: 213.35.126.38
     path: /
+- name: SG-vless-2
+  network: ws
+  port: 443
+  server: 158.178.233.216
+  type: vless
+  udp: true
+  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
+- name: SG-vless-3
+  network: ws
+  port: 2053
+  server: 217.142.185.237
+  type: vless
+  udp: true
+  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
+- name: JP-http-4
+  type: http
+  server: fan.571589.xyz
+  port: 443
+  username: 'null'
+  password: 'null'
+  tls: true
 - name: HK-socks5-2
   type: socks5
   server: 2.26.204.46
@@ -107,11 +103,6 @@ proxies:
   username: usereb7d
   password: c0a34a
   udp: true
-- name: KR-socks5-2
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-  udp: true
 - name: SG-http-5
   type: http
   server: 154.26.138.248
@@ -119,9 +110,18 @@ proxies:
   tls: true
   sni: 154.26.138.248
   skip-cert-verify: true
+- name: KR-vless-2
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
 - name: WARP-1
   type: wireguard
-  server: 162.159.195.101
+  server: 162.159.192.177
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:8b7b:8a6c:45aa:fc6f:c2ae
@@ -155,7 +155,7 @@ proxies:
   udp: true
 - name: WARP-3
   type: wireguard
-  server: 162.159.195.69
+  server: 162.159.195.197
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:8b7b:8a6c:45aa:fc6f:c2ae
@@ -172,7 +172,7 @@ proxies:
   udp: true
 - name: WARP-JP
   type: wireguard
-  server: 162.159.195.101
+  server: 162.159.192.177
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:8b7b:8a6c:45aa:fc6f:c2ae
@@ -196,17 +196,17 @@ proxy-groups:
   - WARP优选
   - JP-vless-1
   - HK-vless-1
-  - KR-vless-1
-  - JP-http-2
-  - JP-socks5-3
-  - JP-http-4
+  - JP-socks5-2
+  - JP-http-3
+  - KR-socks5-1
   - SG-vless-1
   - SG-vless-2
   - SG-vless-3
+  - JP-http-4
   - HK-socks5-2
   - SG-socks5-4
-  - KR-socks5-2
   - SG-http-5
+  - KR-vless-2
   - WARP-1
   - WARP-2
   - WARP-3
@@ -217,17 +217,17 @@ proxy-groups:
   proxies:
   - JP-vless-1
   - HK-vless-1
-  - KR-vless-1
-  - JP-http-2
-  - JP-socks5-3
-  - JP-http-4
+  - JP-socks5-2
+  - JP-http-3
+  - KR-socks5-1
   - SG-vless-1
   - SG-vless-2
   - SG-vless-3
+  - JP-http-4
   - HK-socks5-2
   - SG-socks5-4
-  - KR-socks5-2
   - SG-http-5
+  - KR-vless-2
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -237,17 +237,17 @@ proxy-groups:
   proxies:
   - JP-vless-1
   - HK-vless-1
-  - KR-vless-1
-  - JP-http-2
-  - JP-socks5-3
-  - JP-http-4
+  - JP-socks5-2
+  - JP-http-3
+  - KR-socks5-1
   - SG-vless-1
   - SG-vless-2
   - SG-vless-3
+  - JP-http-4
   - HK-socks5-2
   - SG-socks5-4
-  - KR-socks5-2
   - SG-http-5
+  - KR-vless-2
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
