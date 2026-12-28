@@ -132,7 +132,7 @@ def scan_open_proxies(exclude_keys, want=30):
     cands = []
     for c in all_cands:
         reg = cc(c["server"])
-        if reg in ("JP", "HK", "SG", "KR", "TW", "MY", "TH", "VN", "ID", "PH") and (c["server"], c["port"], c["type"]) not in exclude_keys:
+        if reg in ("JP", "HK", "SG", "KR", "TW") and (c["server"], c["port"], c["type"]) not in exclude_keys:
             c = dict(c); c["_region"] = reg; cands.append(c)
     # interleave regions/types, cap delay-test load
     cands.sort(key=lambda c: (c["_region"], c["type"]))
@@ -171,8 +171,8 @@ def scan_open_proxies(exclude_keys, want=30):
         kept = []
         with cf.ThreadPoolExecutor(48) as ex:
             for i, d1, d2 in ex.map(two, best):
-                if d2 or d1 < 1500:
-                    c = dict(cands[i]); c["_delay1"], c["_delay2"] = d1, d2 or d1
+                if d2 and d1 < 1000 and d2 < 1000:
+                    c = dict(cands[i]); c["_delay1"], c["_delay2"] = d1, d2
                     kept.append(c)
         kept.sort(key=lambda c: (c["_delay1"] + c["_delay2"]) / 2)
         OPEN_STATS["kept"] = len(kept)
@@ -223,23 +223,26 @@ def cmd_nodes(cap=650):
         # keep ~40 balanced by region (runner location skews raw ranking)
         # 2026-12-29 user: loosened version no better on his network,
         # back to strict filter (http/socks5/ws only), WARP fixed entries
-        quota = {"JP": 16, "HK": 12, "SG": 10, "KR": 8}
+        # 2026-12-29 stricter: <half usable on user net. Drop vmess,
+        # require both delay tests <1000ms, cap 30 quality nodes.
+        quota = {"JP": 12, "HK": 10, "SG": 8, "KR": 5}
         final.sort(key=lambda n: (-friendly(n), (n["_delay1"] + n["_delay2"]) / 2))
-        pool = [n for n in final if friendly(n) >= 4]
+        pool = [n for n in final if friendly(n) >= 4 and n["type"] != "vmess"
+                and n["_delay1"] < 1000 and n["_delay2"] < 1000]
         keep, counts = [], {}
         for n in pool:
             if counts.get(n["_region"], 0) < quota.get(n["_region"], 0):
                 keep.append(n); counts[n["_region"]] = counts.get(n["_region"], 0) + 1
         for n in pool:
-            if len(keep) >= 40: break
+            if len(keep) >= 30: break
             if n not in keep: keep.append(n)
-        if len(keep) < 12:
+        if len(keep) < 10:
             for n in final:
-                if len(keep) >= 12: break
-                if n not in keep: keep.append(n)
+                if len(keep) >= 10: break
+                if n not in keep and friendly(n) >= 4: keep.append(n)
         try:
             exclude = {(n["server"], n.get("port"), n["type"]) for n in keep}
-            extra = scan_open_proxies(exclude, want=max(0, 40 - len(keep)))
+            extra = scan_open_proxies(exclude, want=max(0, 30 - len(keep)))
             print(f"merging {len(extra)} open proxies")
             keep = keep + extra
         except Exception as e:
