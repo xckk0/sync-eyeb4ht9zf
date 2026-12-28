@@ -221,21 +221,25 @@ def cmd_nodes(cap=650):
                 final.append(n)
         final.sort(key=lambda n: (n["_delay1"] + n["_delay2"]) / 2)
         # keep ~40 balanced by region (runner location skews raw ranking)
-        # 2026-12-29 user: client supports all types, loosen filter,
-        # aggregate as many as possible; friendly score only orders priority
-        quota = {"JP": 30, "HK": 25, "SG": 25, "KR": 15}
+        # 2026-12-29 user: loosened version no better on his network,
+        # back to strict filter (http/socks5/ws only), WARP fixed entries
+        quota = {"JP": 16, "HK": 12, "SG": 10, "KR": 8}
         final.sort(key=lambda n: (-friendly(n), (n["_delay1"] + n["_delay2"]) / 2))
-        pool = final
+        pool = [n for n in final if friendly(n) >= 4]
         keep, counts = [], {}
         for n in pool:
             if counts.get(n["_region"], 0) < quota.get(n["_region"], 0):
                 keep.append(n); counts[n["_region"]] = counts.get(n["_region"], 0) + 1
         for n in pool:
-            if len(keep) >= 80: break
+            if len(keep) >= 40: break
             if n not in keep: keep.append(n)
+        if len(keep) < 12:
+            for n in final:
+                if len(keep) >= 12: break
+                if n not in keep: keep.append(n)
         try:
             exclude = {(n["server"], n.get("port"), n["type"]) for n in keep}
-            extra = scan_open_proxies(exclude, want=max(0, 160 - len(keep)))
+            extra = scan_open_proxies(exclude, want=max(0, 40 - len(keep)))
             print(f"merging {len(extra)} open proxies")
             keep = keep + extra
         except Exception as e:
