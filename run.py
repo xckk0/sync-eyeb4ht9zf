@@ -171,10 +171,11 @@ def scan_open_proxies(exclude_keys, want=30):
         kept = []
         with cf.ThreadPoolExecutor(48) as ex:
             for i, d1, d2 in ex.map(two, best):
-                if d2 and d1 < 2000 and d2 < 2000:
+                if d2:
                     c = dict(cands[i]); c["_delay1"], c["_delay2"] = d1, d2
-                    c["_tier"] = 0 if (d1 < 1000 and d2 < 1000
-                                       and c["_region"] in ("JP", "HK", "SG", "KR", "TW")) else 1
+                    near = c["_region"] in ("JP", "HK", "SG", "KR", "TW")
+                    c["_tier"] = 0 if (d1 < 1000 and d2 < 1000 and near) else \
+                                 1 if (d1 < 2000 and d2 < 2000 and near) else 2
                     kept.append(c)
         kept.sort(key=lambda c: (c.get("_tier", 1), (c["_delay1"] + c["_delay2"]) / 2))
         OPEN_STATS["kept"] = len(kept)
@@ -235,7 +236,8 @@ def cmd_nodes(cap=650):
                   and n["_delay1"] < 1000 and n["_delay2"] < 1000]
         rest = [n for n in final if friendly(n) >= 4 and n["type"] != "vmess"
                 and n not in strict]
-        pool = strict + rest
+        rest2 = [n for n in final if friendly(n) >= 4 and n["type"] == "vmess"]
+        pool = strict + rest + rest2
         keep, counts = [], {}
         for n in pool:
             if counts.get(n["_region"], 0) < quota.get(n["_region"], 0):
