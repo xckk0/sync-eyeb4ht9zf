@@ -18,94 +18,214 @@ dns:
   - 1.1.1.1
   - 8.8.8.8
 proxies:
-- type: http
-  server: 176.111.37.5
-  port: 39811
-  name: HK-http-1
-- name: JP-vless-1
+- name: JP-vmess-1
+  type: vmess
+  server: 172.111.146.64
+  port: 80
+  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  servername: ''
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: ''
+- name: JP-vless-2
   network: ws
   port: 52923
   server: 140.245.91.236
   type: vless
   udp: true
   uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
-- client-fingerprint: chrome
-  name: HK-vless-2
-  network: ws
-  port: 48826
-  server: 202.85.53.7
-  servername: 202.85.53.7
-  tls: false
+- name: JP-vless-3
+  server: 132.145.119.56
+  port: 21467
   type: vless
-  udp: true
-  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  uuid: 551bfb4b-7658-4126-a79b-4da0e11e9c92
+  tls: false
+  servername: 132.145.119.56
+  client-fingerprint: chrome
+  network: ws
   ws-opts:
+    path: /
     headers:
-      Host: 202.85.53.7
-    path: /?ed=2560
+      Host: 132.145.119.56
+  udp: true
+- type: socks5
+  server: 101.36.104.239
+  port: 10808
+  name: JP-socks5-4
+  udp: true
 - type: socks5
   server: 139.162.78.109
   port: 1080
-  name: JP-socks5-2
+  name: JP-socks5-5
   udp: true
-- name: JP-vless-3
-  type: vless
-  server: 132.145.119.56
-  port: 21467
-  uuid: 551bfb4b-7658-4126-a79b-4da0e11e9c92
+- name: KR-vless-1
   network: ws
-  ws-opts: null
+  port: 25555
+  server: 152.69.226.63
+  type: vless
+  udp: true
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+- type: http
+  server: 176.111.37.5
+  port: 39811
+  name: HK-http-1
+- name: JP-http-6
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
 - type: http
   server: 128.199.202.122
   port: 8080
   name: SG-http-1
 - name: SG-vless-2
-  network: ws
-  port: 2053
-  server: 217.142.185.237
   type: vless
-  udp: true
-  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
-- name: SG-vless-3
-  type: vless
-  server: 213.35.126.38
-  port: 443
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
+  server: 129.150.32.12
+  port: 20499
+  uuid: 6e1af121-e1a6-4970-8c03-541c89b02d95
   tls: false
   network: ws
   servername: ''
   ws-opts:
     path: /
     headers:
-      Host: 213.35.126.38
-- type: http
-  server: 129.226.206.61
-  port: 80
-  name: SG-http-4
-- name: SG-vless-5
+      Host: 129.150.32.12
+- name: SG-vless-3
   network: ws
-  port: 443
-  server: 158.178.233.216
+  port: 45119
+  server: 138.2.102.168
+  tls: false
   type: vless
-  udp: true
-  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
-- name: JP-http-4
-  port: 443
-  server: 18.182.134.122
-  skip-cert-verify: true
-  tls: true
-  type: http
-- type: socks5
-  server: 121.169.46.116
-  port: 1090
-  name: KR-socks5-1
-  udp: true
+  uuid: 61d839a8-2bc8-4739-a737-585d8fa38350
+  ws-opts:
+    headers:
+      Host: 138.2.102.168
+    path: /
+- type: http
+  server: 103.161.17.223
+  port: 23480
+  name: VN-http-1
 - type: socks5
   server: 123.58.219.171
   port: 10808
-  name: HK-socks5-3
+  name: HK-socks5-2
   udp: true
-- name: HK-vmess-4
+- type: http
+  server: 58.69.182.53
+  port: 8085
+  name: PH-http-1
+- type: http
+  server: 49.48.50.220
+  port: 8080
+  name: TH-http-1
+- type: socks5
+  server: 194.233.64.25
+  port: 1080
+  name: SG-socks5-4
+  udp: true
+- name: HK-http-3
+  type: http
+  server: fan.240104.xyz
+  port: 443
+  username: 'null'
+  password: 'null'
+  tls: true
+  skip-cert-verify: true
+- name: HK-socks5-4
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+  port: 31003
+  server: 2.26.204.46
+  skip-cert-verify: true
+  type: socks5
+  username: socks
+  udp: true
+- type: socks5
+  server: 27.112.79.97
+  port: 1080
+  name: ID-socks5-1
+  udp: true
+- name: JP-socks5-7
+  type: socks5
+  server: 103.248.150.166
+  port: 42000
+  username: x0dM1dTw
+  password: ZWCdC3C1
+  udp: true
+- name: KR-socks5-2
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+  udp: true
+- type: http
+  server: 115.77.59.72
+  port: 8080
+  name: VN-http-2
+- name: SG-http-5
+  type: http
+  server: 154.26.138.233
+  port: 443
+  tls: true
+  sni: 154.26.138.233
+  skip-cert-verify: true
+- name: SG-http-6
+  type: http
+  server: 154.26.138.78
+  port: 443
+  tls: true
+  sni: 154.26.138.78
+  skip-cert-verify: true
+- type: http
+  server: 103.165.41.114
+  port: 3128
+  name: ID-http-2
+- name: JP-http-8
+  type: http
+  server: jpgmo101-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  sni: jpgmo101-cdn-route.couldflare-cdn.com
+  skip-cert-verify: true
+- name: SG-http-7
+  type: http
+  server: 154.26.138.157
+  port: 443
+  tls: true
+  sni: 154.26.138.157
+  skip-cert-verify: true
+- type: http
+  server: 49.254.204.134
+  port: 34782
+  name: KR-http-3
+- type: socks5
+  server: 42.114.227.241
+  port: 1080
+  name: VN-socks5-3
+  udp: true
+- type: socks5
+  server: 101.36.104.46
+  port: 10808
+  name: JP-socks5-9
+  udp: true
+- type: http
+  server: 223.207.98.19
+  port: 8080
+  name: TH-http-2
+- name: HK-socks5-5
+  type: socks5
+  server: 47.76.186.28
+  port: 11408
+  username: '111'
+  password: '111'
+  udp: true
+- name: HK-vmess-6
   type: vmess
   server: 156.245.232.239
   port: 35043
@@ -119,131 +239,36 @@ proxies:
     path: /
     headers:
       Host: ''
-- name: KR-socks5-2
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-  udp: true
-- name: SG-http-6
-  type: http
-  server: 213.35.107.110
-  port: 443
-  tls: true
-  skip-cert-verify: true
 - type: http
-  server: 43.99.60.244
-  port: 8089
-  name: HK-http-5
-- type: http
-  server: 112.78.176.214
-  port: 8080
-  name: ID-http-1
-- type: socks5
-  server: 101.36.104.239
-  port: 10808
-  name: JP-socks5-5
-  udp: true
-- name: HK-socks5-6
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
-  udp: true
-- type: http
-  server: 180.191.142.94
-  port: 8081
-  name: PH-http-1
-- type: http
-  server: 59.153.82.236
-  port: 8080
-  name: ID-http-2
-- type: http
-  server: 180.191.124.188
-  port: 5555
+  server: 180.191.121.96
+  port: 5050
   name: PH-http-2
-- type: http
-  server: 210.87.93.74
-  port: 8080
-  name: ID-http-3
 - type: socks5
-  server: 110.76.144.112
-  port: 1080
-  name: ID-socks5-4
-  udp: true
-- type: socks5
-  server: 103.15.51.40
-  port: 1080
-  name: VN-socks5-1
-  udp: true
-- type: socks5
-  server: 101.36.104.46
-  port: 10808
-  name: JP-socks5-6
+  server: 8.217.103.13
+  port: 31406
+  name: HK-socks5-7
   udp: true
 - type: http
-  server: 112.203.101.195
+  server: 82.22.54.139
   port: 8082
   name: PH-http-3
-- type: http
-  server: 45.43.60.220
-  port: 8080
-  name: JP-http-7
-- type: http
-  server: 140.238.32.108
-  port: 3128
-  name: JP-http-8
 - type: socks5
-  server: 118.70.151.55
-  port: 1080
-  name: VN-socks5-2
+  server: 121.169.46.116
+  port: 1090
+  name: KR-socks5-4
   udp: true
-- type: socks5
-  server: 103.142.255.32
-  port: 1080
-  name: ID-socks5-5
-  udp: true
-- name: KR-vless-3
-  network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
 - type: http
-  server: 116.80.49.146
-  port: 6000
-  name: JP-http-9
-- type: http
-  server: 161.246.52.57
-  port: 3128
-  name: TH-http-1
-- type: http
-  server: 103.120.40.122
+  server: 124.121.204.9
   port: 8080
-  name: ID-http-6
+  name: TH-http-3
 - type: http
-  server: 116.80.49.77
-  port: 6000
-  name: JP-http-10
-- type: http
-  server: 103.167.116.205
-  port: 8087
+  server: 180.191.231.149
+  port: 8082
   name: PH-http-4
-- name: HK-socks5-7
-  type: socks5
-  server: 8.210.222.7
-  port: 6666
-  username: '6666'
-  password: '6666'
-  udp: true
-- type: socks5
-  server: 118.69.62.138
-  port: 1080
-  name: VN-socks5-3
-  udp: true
+- type: http
+  server: 61.19.145.66
+  port: 8080
+  name: TH-http-4
 - name: WARP-1
   type: wireguard
   server: 162.159.192.214
@@ -319,46 +344,46 @@ proxy-groups:
   proxies:
   - 自动优选
   - WARP优选
-  - HK-http-1
-  - JP-vless-1
-  - HK-vless-2
-  - JP-socks5-2
+  - JP-vmess-1
+  - JP-vless-2
   - JP-vless-3
+  - JP-socks5-4
+  - JP-socks5-5
+  - KR-vless-1
+  - HK-http-1
+  - JP-http-6
   - SG-http-1
   - SG-vless-2
   - SG-vless-3
-  - SG-http-4
-  - SG-vless-5
-  - JP-http-4
-  - KR-socks5-1
-  - HK-socks5-3
-  - HK-vmess-4
-  - KR-socks5-2
-  - SG-http-6
-  - HK-http-5
-  - ID-http-1
-  - JP-socks5-5
-  - HK-socks5-6
+  - VN-http-1
+  - HK-socks5-2
   - PH-http-1
-  - ID-http-2
-  - PH-http-2
-  - ID-http-3
-  - ID-socks5-4
-  - VN-socks5-1
-  - JP-socks5-6
-  - PH-http-3
-  - JP-http-7
-  - JP-http-8
-  - VN-socks5-2
-  - ID-socks5-5
-  - KR-vless-3
-  - JP-http-9
   - TH-http-1
-  - ID-http-6
-  - JP-http-10
-  - PH-http-4
-  - HK-socks5-7
+  - SG-socks5-4
+  - HK-http-3
+  - HK-socks5-4
+  - ID-socks5-1
+  - JP-socks5-7
+  - KR-socks5-2
+  - VN-http-2
+  - SG-http-5
+  - SG-http-6
+  - ID-http-2
+  - JP-http-8
+  - SG-http-7
+  - KR-http-3
   - VN-socks5-3
+  - JP-socks5-9
+  - TH-http-2
+  - HK-socks5-5
+  - HK-vmess-6
+  - PH-http-2
+  - HK-socks5-7
+  - PH-http-3
+  - KR-socks5-4
+  - TH-http-3
+  - PH-http-4
+  - TH-http-4
   - WARP-1
   - WARP-2
   - WARP-3
@@ -367,46 +392,46 @@ proxy-groups:
 - name: 自动优选
   type: url-test
   proxies:
-  - HK-http-1
-  - JP-vless-1
-  - HK-vless-2
-  - JP-socks5-2
+  - JP-vmess-1
+  - JP-vless-2
   - JP-vless-3
+  - JP-socks5-4
+  - JP-socks5-5
+  - KR-vless-1
+  - HK-http-1
+  - JP-http-6
   - SG-http-1
   - SG-vless-2
   - SG-vless-3
-  - SG-http-4
-  - SG-vless-5
-  - JP-http-4
-  - KR-socks5-1
-  - HK-socks5-3
-  - HK-vmess-4
-  - KR-socks5-2
-  - SG-http-6
-  - HK-http-5
-  - ID-http-1
-  - JP-socks5-5
-  - HK-socks5-6
+  - VN-http-1
+  - HK-socks5-2
   - PH-http-1
-  - ID-http-2
-  - PH-http-2
-  - ID-http-3
-  - ID-socks5-4
-  - VN-socks5-1
-  - JP-socks5-6
-  - PH-http-3
-  - JP-http-7
-  - JP-http-8
-  - VN-socks5-2
-  - ID-socks5-5
-  - KR-vless-3
-  - JP-http-9
   - TH-http-1
-  - ID-http-6
-  - JP-http-10
-  - PH-http-4
-  - HK-socks5-7
+  - SG-socks5-4
+  - HK-http-3
+  - HK-socks5-4
+  - ID-socks5-1
+  - JP-socks5-7
+  - KR-socks5-2
+  - VN-http-2
+  - SG-http-5
+  - SG-http-6
+  - ID-http-2
+  - JP-http-8
+  - SG-http-7
+  - KR-http-3
   - VN-socks5-3
+  - JP-socks5-9
+  - TH-http-2
+  - HK-socks5-5
+  - HK-vmess-6
+  - PH-http-2
+  - HK-socks5-7
+  - PH-http-3
+  - KR-socks5-4
+  - TH-http-3
+  - PH-http-4
+  - TH-http-4
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -414,46 +439,46 @@ proxy-groups:
 - name: 借道优选
   type: url-test
   proxies:
-  - HK-http-1
-  - JP-vless-1
-  - HK-vless-2
-  - JP-socks5-2
+  - JP-vmess-1
+  - JP-vless-2
   - JP-vless-3
+  - JP-socks5-4
+  - JP-socks5-5
+  - KR-vless-1
+  - HK-http-1
+  - JP-http-6
   - SG-http-1
   - SG-vless-2
   - SG-vless-3
-  - SG-http-4
-  - SG-vless-5
-  - JP-http-4
-  - KR-socks5-1
-  - HK-socks5-3
-  - HK-vmess-4
-  - KR-socks5-2
-  - SG-http-6
-  - HK-http-5
-  - ID-http-1
-  - JP-socks5-5
-  - HK-socks5-6
+  - VN-http-1
+  - HK-socks5-2
   - PH-http-1
-  - ID-http-2
-  - PH-http-2
-  - ID-http-3
-  - ID-socks5-4
-  - VN-socks5-1
-  - JP-socks5-6
-  - PH-http-3
-  - JP-http-7
-  - JP-http-8
-  - VN-socks5-2
-  - ID-socks5-5
-  - KR-vless-3
-  - JP-http-9
   - TH-http-1
-  - ID-http-6
-  - JP-http-10
-  - PH-http-4
-  - HK-socks5-7
+  - SG-socks5-4
+  - HK-http-3
+  - HK-socks5-4
+  - ID-socks5-1
+  - JP-socks5-7
+  - KR-socks5-2
+  - VN-http-2
+  - SG-http-5
+  - SG-http-6
+  - ID-http-2
+  - JP-http-8
+  - SG-http-7
+  - KR-http-3
   - VN-socks5-3
+  - JP-socks5-9
+  - TH-http-2
+  - HK-socks5-5
+  - HK-vmess-6
+  - PH-http-2
+  - HK-socks5-7
+  - PH-http-3
+  - KR-socks5-4
+  - TH-http-3
+  - PH-http-4
+  - TH-http-4
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
