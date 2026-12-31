@@ -2,295 +2,295 @@
  "free_nodes": 40,
  "jp_dialer_pool": 40,
  "regions": {
-  "JP": 12,
-  "KR": 4,
-  "SG": 7,
-  "HK": 9,
-  "ID": 4,
-  "TH": 2,
-  "VN": 1,
-  "PH": 1
+  "JP": 9,
+  "HK": 5,
+  "SG": 5,
+  "KR": 1,
+  "PH": 10,
+  "ID": 6,
+  "VN": 2,
+  "TH": 2
  },
  "nodes": [
   {
    "name": "JP-vless",
    "server": "140.245.91.236",
    "port": 52923,
-   "delay1": 621,
-   "delay2": 621
+   "delay1": 618,
+   "delay2": 619
   },
   {
-   "name": "JP-http",
+   "name": "JP-socks5",
    "server": "139.162.78.109",
-   "port": 3128,
-   "delay1": 620,
-   "delay2": 626
-  },
-  {
-   "name": "KR-vless",
-   "server": "152.69.226.63",
-   "port": 25555,
-   "delay1": 784,
-   "delay2": 780
-  },
-  {
-   "name": "SG-http",
-   "server": "128.199.202.122",
-   "port": 8080,
-   "delay1": 909,
-   "delay2": 909
-  },
-  {
-   "name": "KR-socks5",
-   "server": "121.169.46.116",
-   "port": 1090,
-   "delay1": 955,
-   "delay2": 902
-  },
-  {
-   "name": "SG-vless",
-   "server": "138.2.102.168",
-   "port": 45119,
-   "delay1": 959,
-   "delay2": 964
-  },
-  {
-   "name": "HK-vmess",
-   "server": "47.86.198.75",
-   "port": 80,
-   "delay1": 843,
-   "delay2": 1301
+   "port": 1080,
+   "delay1": 771,
+   "delay2": 769
   },
   {
    "name": "JP-socks5",
    "server": "101.36.104.239",
    "port": 10808,
-   "delay1": 822,
-   "delay2": 1424
+   "delay1": 818,
+   "delay2": 823
   },
   {
    "name": "HK-http",
    "server": "43.99.60.244",
    "port": 8089,
-   "delay1": 846,
-   "delay2": 1675
+   "delay1": 848,
+   "delay2": 845
   },
   {
-   "name": "JP-socks5",
-   "server": "101.36.104.46",
-   "port": 10808,
-   "delay1": 784,
-   "delay2": 1841
+   "name": "JP-http",
+   "server": "fan.571589.xyz",
+   "port": 443,
+   "delay1": 890,
+   "delay2": 902
   },
   {
    "name": "SG-http",
-   "server": "154.26.138.157",
-   "port": 443,
-   "delay1": 1463,
-   "delay2": 1419
-  },
-  {
-   "name": "SG-http",
-   "server": "194.233.73.140",
-   "port": 443,
-   "delay1": 1502,
-   "delay2": 1508
-  },
-  {
-   "name": "ID-socks5",
-   "server": "103.18.78.156",
-   "port": 1080,
-   "delay1": 1456,
-   "delay2": 1735
-  },
-  {
-   "name": "KR-http",
-   "server": "49.254.204.134",
-   "port": 34782,
-   "delay1": 1612,
-   "delay2": 1920
-  },
-  {
-   "name": "SG-http",
-   "server": "154.26.139.7",
-   "port": 443,
-   "delay1": 2155,
-   "delay2": 1490
+   "server": "43.156.236.238",
+   "port": 80,
+   "delay1": 940,
+   "delay2": 937
   },
   {
    "name": "HK-socks5",
    "server": "123.58.219.171",
    "port": 10808,
-   "delay1": 1822,
-   "delay2": 1915
+   "delay1": 1039,
+   "delay2": 1082
+  },
+  {
+   "name": "SG-socks5",
+   "server": "128.199.202.122",
+   "port": 1080,
+   "delay1": 1106,
+   "delay2": 1108
+  },
+  {
+   "name": "HK-socks5",
+   "server": "2.26.204.46",
+   "port": 31003,
+   "delay1": 1218,
+   "delay2": 1213
+  },
+  {
+   "name": "KR-socks5",
+   "server": "183.106.215.208",
+   "port": 1080,
+   "delay1": 1564,
+   "delay2": 934
+  },
+  {
+   "name": "PH-http",
+   "server": "45.195.249.150",
+   "port": 8080,
+   "delay1": 1439,
+   "delay2": 1106
+  },
+  {
+   "name": "SG-socks5",
+   "server": "66.80.2.252",
+   "port": 62000,
+   "delay1": 1333,
+   "delay2": 1349
+  },
+  {
+   "name": "JP-socks5",
+   "server": "35.215.180.33",
+   "port": 1080,
+   "delay1": 1439,
+   "delay2": 1590
   },
   {
    "name": "SG-http",
    "server": "154.26.138.248",
    "port": 443,
-   "delay1": 2019,
-   "delay2": 1871
+   "delay1": 1797,
+   "delay2": 1934
   },
   {
    "name": "HK-socks5",
    "server": "47.243.225.10",
    "port": 8888,
-   "delay1": 2868,
-   "delay2": 1243
+   "delay1": 1906,
+   "delay2": 1906
   },
   {
-   "name": "TH-socks5",
-   "server": "1.1.176.87",
-   "port": 1080,
-   "delay1": 1619,
-   "delay2": 2570
+   "name": "JP-vmess",
+   "server": "8.211.163.140",
+   "port": 80,
+   "delay1": 1883,
+   "delay2": 2079
   },
   {
    "name": "HK-vmess",
    "server": "156.245.232.239",
    "port": 35043,
-   "delay1": 2125,
-   "delay2": 2413
+   "delay1": 2025,
+   "delay2": 2721
+  },
+  {
+   "name": "JP-socks5",
+   "server": "101.36.104.46",
+   "port": 10808,
+   "delay1": 841,
+   "delay2": 3923
+  },
+  {
+   "name": "JP-http",
+   "server": "116.80.49.146",
+   "port": 6000,
+   "delay1": 1993,
+   "delay2": 2948
   },
   {
    "name": "SG-http",
-   "server": "43.160.239.37",
-   "port": 443,
-   "delay1": 3099,
-   "delay2": 1646
+   "server": "31.57.178.195",
+   "port": 8080,
+   "delay1": 3820,
+   "delay2": 1276
   },
   {
-   "name": "JP-http",
-   "server": "14.137.237.91",
-   "port": 443,
-   "delay1": 3989,
-   "delay2": 828
+   "name": "ID-socks5",
+   "server": "202.6.193.21",
+   "port": 1080,
+   "delay1": 1425,
+   "delay2": 4471
   },
   {
-   "name": "HK-socks5",
-   "server": "8.217.208.190",
-   "port": 3060,
-   "delay1": 2635,
-   "delay2": 2643
+   "name": "PH-http",
+   "server": "203.20.42.91",
+   "port": 8082,
+   "delay1": 1859,
+   "delay2": 4914
   },
   {
-   "name": "JP-http",
-   "server": "116.80.43.203",
-   "port": 6000,
-   "delay1": 2958,
-   "delay2": 2949
+   "name": "PH-http",
+   "server": "119.93.207.214",
+   "port": 8082,
+   "delay1": 2735,
+   "delay2": 4070
   },
   {
-   "name": "KR-http",
-   "server": "49.254.204.133",
-   "port": 34782,
-   "delay1": 5191,
-   "delay2": 1223
+   "name": "VN-socks5",
+   "server": "118.69.71.241",
+   "port": 1080,
+   "delay1": 3567,
+   "delay2": 3492
   },
   {
-   "name": "JP-http",
-   "server": "116.80.48.76",
-   "port": 6000,
-   "delay1": 3967,
-   "delay2": 3001
+   "name": "ID-http",
+   "server": "103.55.252.43",
+   "port": 8080,
+   "delay1": 5108,
+   "delay2": 2409
   },
   {
-   "name": "HK-socks5",
-   "server": "202.60.229.210",
-   "port": 1088,
-   "delay1": 1768,
-   "delay2": 5236
+   "name": "PH-http",
+   "server": "180.191.121.151",
+   "port": 8080,
+   "delay1": 4519,
+   "delay2": 3076
   },
   {
-   "name": "JP-http",
-   "server": "116.80.49.78",
-   "port": 6000,
-   "delay1": 5029,
-   "delay2": 1977
+   "name": "ID-http",
+   "server": "103.106.79.253",
+   "port": 2233,
+   "delay1": 2777,
+   "delay2": 4989
+  },
+  {
+   "name": "VN-http",
+   "server": "14.170.154.193",
+   "port": 19132,
+   "delay1": 2288,
+   "delay2": 5674
+  },
+  {
+   "name": "PH-http",
+   "server": "49.147.106.64",
+   "port": 5050,
+   "delay1": 3803,
+   "delay2": 4159
+  },
+  {
+   "name": "TH-socks5",
+   "server": "1.10.186.131",
+   "port": 1080,
+   "delay1": 6661,
+   "delay2": 1338
   },
   {
    "name": "JP-http",
    "server": "116.80.49.77",
    "port": 6000,
-   "delay1": 1999,
-   "delay2": 5014
+   "delay1": 6065,
+   "delay2": 1969
+  },
+  {
+   "name": "PH-http",
+   "server": "160.187.221.150",
+   "port": 8082,
+   "delay1": 5344,
+   "delay2": 2700
+  },
+  {
+   "name": "PH-http",
+   "server": "122.3.154.44",
+   "port": 8080,
+   "delay1": 5820,
+   "delay2": 2422
   },
   {
    "name": "ID-http",
-   "server": "154.18.255.118",
-   "port": 1111,
-   "delay1": 3020,
-   "delay2": 4384
+   "server": "103.172.122.54",
+   "port": 8080,
+   "delay1": 4626,
+   "delay2": 3719
   },
   {
-   "name": "HK-socks5",
-   "server": "8.217.103.13",
-   "port": 31406,
-   "delay1": 4268,
-   "delay2": 3397
+   "name": "ID-socks5",
+   "server": "223.25.109.146",
+   "port": 8199,
+   "delay1": 3902,
+   "delay2": 4610
   },
   {
-   "name": "JP-http",
-   "server": "116.80.49.179",
-   "port": 6000,
-   "delay1": 3032,
-   "delay2": 5027
+   "name": "TH-http",
+   "server": "203.150.128.105",
+   "port": 8080,
+   "delay1": 3014,
+   "delay2": 5854
+  },
+  {
+   "name": "PH-http",
+   "server": "58.69.182.53",
+   "port": 8085,
+   "delay1": 5383,
+   "delay2": 3777
+  },
+  {
+   "name": "PH-http",
+   "server": "122.3.207.67",
+   "port": 8089,
+   "delay1": 6025,
+   "delay2": 3318
+  },
+  {
+   "name": "PH-http",
+   "server": "112.202.230.201",
+   "port": 8082,
+   "delay1": 5625,
+   "delay2": 3830
   },
   {
    "name": "ID-http",
-   "server": "103.133.24.5",
+   "server": "103.172.70.65",
    "port": 8080,
-   "delay1": 5170,
-   "delay2": 3092
-  },
-  {
-   "name": "HK-vmess",
-   "server": "ven.spread-dev.com",
-   "port": 8566,
-   "delay1": 4709,
-   "delay2": 3752
-  },
-  {
-   "name": "JP-http",
-   "server": "116.80.46.251",
-   "port": 6000,
-   "delay1": 3981,
-   "delay2": 5070
-  },
-  {
-   "name": "VN-http",
-   "server": "101.96.122.196",
-   "port": 8080,
-   "delay1": 4543,
-   "delay2": 5044
-  },
-  {
-   "name": "TH-socks5",
-   "server": "61.7.143.134",
-   "port": 1080,
-   "delay1": 4708,
-   "delay2": 5201
-  },
-  {
-   "name": "JP-http",
-   "server": "116.80.49.185",
-   "port": 6000,
-   "delay1": 6060,
-   "delay2": 3977
-  },
-  {
-   "name": "ID-http",
-   "server": "38.211.25.242",
-   "port": 8080,
-   "delay1": 5180,
-   "delay2": 5653
-  },
-  {
-   "name": "PH-socks5",
-   "server": "49.150.29.227",
-   "port": 1080,
-   "delay1": 5149,
-   "delay2": 5895
+   "delay1": 4633,
+   "delay2": 5127
   }
  ],
  "warp_chosen": [
@@ -302,9 +302,9 @@
  "warp_trace": null,
  "warp_ping_alive": 0,
  "open_proxy_stats": {
-  "fetched": 15444,
+  "fetched": 17510,
   "asia_candidates": 2600,
-  "alive": 102,
-  "kept": 27
+  "alive": 153,
+  "kept": 34
  }
 }
